@@ -50,7 +50,9 @@ add_filter('comment_feed_where', function (string $where): string {
 });
 
 add_filter('rest_request_before_callbacks', function ($response, $handler, WP_REST_Request $request) {
-	if (preg_match('~^/wp/v2/comments/\d+$~D', $request->get_route()) && !liquid_glass_can_view_private_comment((int) $request['id'])) {
+	// Check the same resolved ID the controller reads, regardless of route spelling.
+	if (is_array($handler['callback']) && $handler['callback'][0] instanceof WP_REST_Comments_Controller
+		&& isset($request['id']) && !liquid_glass_can_view_private_comment((int) $request['id'])) {
 		return new WP_Error('rest_comment_invalid_id', __('Invalid comment ID.'), array('status' => 404));
 	}
 	return $response;

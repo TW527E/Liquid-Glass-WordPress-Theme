@@ -1,0 +1,1914 @@
+# Copyright (C) 2026 TW527E
+# This file is distributed under the GNU General Public License v3.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: Liquid Glass 2.0.9\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/liquid-glass\n"
+"POT-Creation-Date: 2026-12-20 01:46+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: liquid-glass\n"
+
+#: 404.php:15
+msgid "Page not found"
+msgstr ""
+
+#: 404.php:16
+msgid "The page you are looking for may have moved or no longer exists."
+msgstr ""
+
+#: 404.php:22
+msgid "Back to Home"
+msgstr ""
+
+#: archive.php:12 shuoshuo.php:22 inc/onboarding.php:12 inc/shuoshuo.php:13 inc/shuoshuo.php:15 template-parts/shuoshuo-card.php:24
+msgid "Moments"
+msgstr ""
+
+#: archive.php:13
+msgid "Category"
+msgstr ""
+
+#: archive.php:14
+msgid "Tag"
+msgstr ""
+
+#: archive.php:15 comments.php:32
+msgid "Author"
+msgstr ""
+
+#: archive.php:16
+msgid "Year"
+msgstr ""
+
+#: archive.php:17
+msgid "Month"
+msgstr ""
+
+#: archive.php:18
+msgid "Day"
+msgstr ""
+
+#: archive.php:20
+msgid "Archive"
+msgstr ""
+
+#: archive.php:36
+msgid "No entries found"
+msgstr ""
+
+#: archive.php:37
+msgid "There are no published items in this archive yet."
+msgstr ""
+
+#: comments.php:35 template-parts/post-card.php:61
+msgid "Pinned"
+msgstr ""
+
+#: comments.php:44
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: comments.php:56 comments.php:58
+#, php-format
+msgid "Heart (%d)"
+msgstr ""
+
+#: comments.php:57 template-parts/shuoshuo-card.php:36
+msgid "Could not record your like. Please try again."
+msgstr ""
+
+#. translators: %s: number of characters over the limit.
+#: comments.php:103
+#, php-format
+msgid "This comment is %s characters too long."
+msgstr ""
+
+#. translators: 1: characters typed, 2: character limit.
+#: comments.php:105
+#, php-format
+msgid "%1$s / %2$s"
+msgstr ""
+
+#: comments.php:109
+msgid "Say something nice…"
+msgstr ""
+
+#: comments.php:110
+msgid "What did you think? 💭"
+msgstr ""
+
+#: comments.php:111
+msgid "Just passing by? Say hi 👋"
+msgstr ""
+
+#: comments.php:112
+msgid "Leave a footprint here 👣"
+msgstr ""
+
+#: comments.php:113
+msgid "Questions, thoughts, a kaomoji — all welcome (｡•̀ᴗ-)✧"
+msgstr ""
+
+#: comments.php:119
+msgid "Comment"
+msgstr ""
+
+#: comments.php:122
+msgid "Emoji"
+msgstr ""
+
+#: comments.php:130
+msgid "Notify me by email when someone replies"
+msgstr ""
+
+#: comments.php:135
+msgid "Write a message"
+msgstr ""
+
+#: comments.php:135
+msgid "Leave a reply"
+msgstr ""
+
+#: comments.php:138
+msgid "Your email address will not be published."
+msgstr ""
+
+#: comments.php:141
+msgid "Name"
+msgstr ""
+
+#: comments.php:142
+msgid "Email"
+msgstr ""
+
+#: comments.php:143
+msgid "Website"
+msgstr ""
+
+#: comments.php:146
+msgid "Post Comment"
+msgstr ""
+
+#: comments.php:158
+msgid "The guestbook is waiting for its first message"
+msgstr ""
+
+#: comments.php:158
+msgid "No comments yet"
+msgstr ""
+
+#: comments.php:159
+msgid "Be the first to say something — the first one is always remembered ✨"
+msgstr ""
+
+#. translators: %s: comment count
+#: comments.php:168
+#, php-format
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:184
+msgid "Comment navigation"
+msgstr ""
+
+#: comments.php:185
+msgid "Older comments"
+msgstr ""
+
+#: comments.php:186
+msgid "Newer comments"
+msgstr ""
+
+#: comments.php:192
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:15
+msgid "If this article helped you, consider buying me a coffee."
+msgstr ""
+
+#: footer.php:31 sidebar.php:103
+msgid "Table of Contents"
+msgstr ""
+
+#: footer.php:45 footer.php:94 single.php:153
+msgid "Share & Support"
+msgstr ""
+
+#: footer.php:48
+msgid "Toggle Lite mode"
+msgstr ""
+
+#: footer.php:48
+msgid "Toggle Lite mode (reduce glass effects)"
+msgstr ""
+
+#: footer.php:51
+msgid "Back to top"
+msgstr ""
+
+#: footer.php:63
+msgid "Liquid Glass theme on GitHub"
+msgstr ""
+
+#: footer.php:69
+msgid "liquid-glass library on GitHub"
+msgstr ""
+
+#. translators: %s: theme link
+#: footer.php:74
+#, php-format
+msgid "%s theme by TW527E"
+msgstr ""
+
+#. translators: %s: library link
+#: footer.php:77
+#, php-format
+msgid "glass by %s"
+msgstr ""
+
+#: footer.php:97
+msgid "Copy Link"
+msgstr ""
+
+#: footer.php:110
+msgid "More…"
+msgstr ""
+
+#: footer.php:116 footer.php:119
+msgid "Support the Author"
+msgstr ""
+
+#: footer.php:124
+msgid "Support QR Code"
+msgstr ""
+
+#: footer.php:129
+msgid "Buy Me a Coffee"
+msgstr ""
+
+#: footer.php:136
+msgid "Image preview"
+msgstr ""
+
+#: footer.php:137 footer.php:150 inc/assets.php:51
+msgid "Close"
+msgstr ""
+
+#: footer.php:147 sidebar.php:137
+msgid "Navigation"
+msgstr ""
+
+#: footer.php:154
+msgid "Mobile Navigation"
+msgstr ""
+
+#: footer.php:169 header.php:81
+msgid "Another background"
+msgstr ""
+
+#: footer.php:171 header.php:84
+msgid "Return to page"
+msgstr ""
+
+#: footer.php:171 footer.php:173 header.php:84
+msgid "View background"
+msgstr ""
+
+#: header.php:40
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:54 inc/onboarding.php:40 inc/setup.php:44
+msgid "Top Navigation"
+msgstr ""
+
+#: header.php:67
+msgid "Page controls"
+msgstr ""
+
+#: header.php:68
+msgid "Focus search"
+msgstr ""
+
+#: header.php:68 search.php:17
+msgid "Search"
+msgstr ""
+
+#: header.php:71 inc/assets.php:48
+msgid "Color scheme: Auto"
+msgstr ""
+
+#: header.php:71
+msgid "Switch color scheme (Auto / Light / Dark)"
+msgstr ""
+
+#: header.php:77
+msgid "Open navigation menu"
+msgstr ""
+
+#: header.php:77
+msgid "Menu"
+msgstr ""
+
+#: index.php:17
+msgid "Nothing here yet"
+msgstr ""
+
+#: index.php:18
+msgid "Check back later for new posts."
+msgstr ""
+
+#: msgboard.php:17 inc/onboarding.php:14
+msgid "Guestbook"
+msgstr ""
+
+#: msgboard.php:25
+msgid "The guestbook is closed to new messages."
+msgstr ""
+
+#: page.php:32
+msgid "Pages"
+msgstr ""
+
+#. translators: %s: search query
+#: search.php:21
+#, php-format
+msgid "Results for “%s”"
+msgstr ""
+
+#. translators: %d: number of results
+#: search.php:27
+#, php-format
+msgid "%d matching result"
+msgid_plural "%d matching results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:39
+msgid "No matches found"
+msgstr ""
+
+#: search.php:40
+msgid "Try a shorter keyword or a different spelling."
+msgstr ""
+
+#: searchform.php:13
+msgid "Search posts"
+msgstr ""
+
+#: searchform.php:20
+msgid "Search…"
+msgstr ""
+
+#: searchform.php:26
+msgid "Submit search"
+msgstr ""
+
+#: shuoshuo.php:39 inc/setup.php:588
+msgid "Prev"
+msgstr ""
+
+#: shuoshuo.php:40 inc/setup.php:589
+msgid "Next"
+msgstr ""
+
+#: shuoshuo.php:43 inc/setup.php:594
+msgid "Pagination"
+msgstr ""
+
+#: shuoshuo.php:53
+msgid "No Moments yet"
+msgstr ""
+
+#: shuoshuo.php:54
+msgid "Check back later for updates."
+msgstr ""
+
+#: sidebar.php:23
+msgid "Posts"
+msgstr ""
+
+#: sidebar.php:24 sidebar.php:151 sidebar.php:152
+msgid "Categories"
+msgstr ""
+
+#: sidebar.php:25
+msgid "Tags"
+msgstr ""
+
+#: sidebar.php:36
+msgid "Sidebar"
+msgstr ""
+
+#: sidebar.php:49
+msgid "Visit personal homepage"
+msgstr ""
+
+#: sidebar.php:106
+msgid "On this page"
+msgstr ""
+
+#: sidebar.php:121
+msgid "Latest Moments"
+msgstr ""
+
+#: sidebar.php:129 inc/shuoshuo.php:23
+msgid "All Moments"
+msgstr ""
+
+#: sidebar.php:136 inc/setup.php:45
+msgid "Sidebar Menu"
+msgstr ""
+
+#: sidebar.php:167
+msgid "Friends"
+msgstr ""
+
+#: sidebar.php:168
+msgid "Links"
+msgstr ""
+
+#: single.php:70
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#: single.php:85
+#, php-format
+msgid "%s words"
+msgstr ""
+
+#: single.php:90 template-parts/post-card.php:81
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: series name, 2: part number, 3: number of parts
+#: single.php:106
+#, php-format
+msgid "Part %2$d of %3$d in “%1$s”"
+msgstr ""
+
+#: single.php:115
+msgid "Older article"
+msgstr ""
+
+#. translators: %d: days since last update
+#: single.php:119
+#, php-format
+msgid "Last updated %d days ago. Some details or links may have changed since publication."
+msgstr ""
+
+#: single.php:129
+msgid "Post pages"
+msgstr ""
+
+#: single.php:163
+msgid "Related articles"
+msgstr ""
+
+#: single.php:171
+msgid "Adjacent posts"
+msgstr ""
+
+#: single.php:174
+msgid "Previous post"
+msgstr ""
+
+#: single.php:180
+msgid "Next post"
+msgstr ""
+
+#: timeline.php:31 inc/legacy-blocks.php:23 inc/onboarding.php:13
+msgid "Timeline"
+msgstr ""
+
+#. translators: %d: number of articles
+#: timeline.php:36
+#, php-format
+msgid "%d published article"
+msgid_plural "%d published articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: timeline.php:66
+msgid "No articles published yet."
+msgstr ""
+
+#: inc/article-extras.php:21 inc/article-extras.php:22 inc/article-extras.php:29 inc/article-extras.php:77 inc/article-extras.php:78
+msgid "Series"
+msgstr ""
+
+#: inc/article-extras.php:23
+msgid "Search series"
+msgstr ""
+
+#: inc/article-extras.php:24
+msgid "All series"
+msgstr ""
+
+#: inc/article-extras.php:25
+msgid "Edit series"
+msgstr ""
+
+#: inc/article-extras.php:26
+msgid "Update series"
+msgstr ""
+
+#: inc/article-extras.php:27
+msgid "Add new series"
+msgstr ""
+
+#: inc/article-extras.php:28
+msgid "New series name"
+msgstr ""
+
+#: inc/article-extras.php:30
+msgid "No series found."
+msgstr ""
+
+#: inc/article-extras.php:32
+msgid "Posts that belong together, read in order."
+msgstr ""
+
+#. translators: 1: part number, 2: number of parts
+#: inc/article-extras.php:84
+#, php-format
+msgid "Part %1$d of %2$d"
+msgstr ""
+
+#. translators: 1: part number, 2: number of parts
+#: inc/article-extras.php:104
+#, php-format
+msgid "Next in series (%1$d / %2$d)"
+msgstr ""
+
+#: inc/article-extras.php:127
+msgid "About the author"
+msgstr ""
+
+#: inc/article-extras.php:132
+msgid "Written by"
+msgstr ""
+
+#: inc/assets.php:44
+msgid "Copy"
+msgstr ""
+
+#: inc/assets.php:45
+msgid "Copied"
+msgstr ""
+
+#: inc/assets.php:46
+msgid "Show more"
+msgstr ""
+
+#: inc/assets.php:47
+msgid "Show less"
+msgstr ""
+
+#: inc/assets.php:49
+msgid "Color scheme: Light"
+msgstr ""
+
+#: inc/assets.php:50
+msgid "Color scheme: Dark"
+msgstr ""
+
+#: inc/assets.php:52
+msgid "View image"
+msgstr ""
+
+#: inc/assets.php:53
+msgid "(show or hide)"
+msgstr ""
+
+#: inc/assets.php:54
+msgid "Link to this section"
+msgstr ""
+
+#: inc/assets.php:55
+msgid "Link copied"
+msgstr ""
+
+#. translators: %s: the commenter's saved name
+#: inc/assets.php:57
+#, php-format
+msgid "Commenting as %s"
+msgstr ""
+
+#: inc/assets.php:58
+msgid "Change"
+msgstr ""
+
+#: inc/background.php:330
+msgid "Upload images"
+msgstr ""
+
+#. translators: %s: maximum upload size per file.
+#: inc/background.php:332
+#, php-format
+msgid "Drop images here or browse. JPG, PNG, WebP or AVIF, up to %s each."
+msgstr ""
+
+#. translators: %s: maximum upload size per file.
+#: inc/background.php:334
+#, php-format
+msgid "File exceeds %s. Resize it or import it from a folder in uploads."
+msgstr ""
+
+#: inc/background.php:335 inc/background.php:432
+msgid "Choose a JPG, PNG, WebP or AVIF image."
+msgstr ""
+
+#: inc/background.php:336
+msgid "Request failed. Refresh the page and try again."
+msgstr ""
+
+#: inc/background.php:337
+#, php-format
+msgid "Processing images… %1$d of %2$d"
+msgstr ""
+
+#: inc/background.php:338
+msgid "Optimise existing local images"
+msgstr ""
+
+#: inc/background.php:339
+#, php-format
+msgid "Image size reduced by %s. Originals are kept."
+msgstr ""
+
+#: inc/background.php:340
+msgid "No smaller copies needed."
+msgstr ""
+
+#: inc/background.php:341
+msgid "Kept the original."
+msgstr ""
+
+#: inc/background.php:342 inc/onboarding.php:198
+msgid "Done"
+msgstr ""
+
+#: inc/background.php:343
+msgid "Add from Media Library"
+msgstr ""
+
+#: inc/background.php:344
+msgid "Choose background images"
+msgstr ""
+
+#: inc/background.php:345
+msgid "Add to backgrounds"
+msgstr ""
+
+#: inc/background.php:346
+msgid "Choose an uploads folder"
+msgstr ""
+
+#: inc/background.php:347
+msgid "All uploads"
+msgstr ""
+
+#: inc/background.php:348
+msgid "Sync folder"
+msgstr ""
+
+#: inc/background.php:349
+msgid "Refresh folders"
+msgstr ""
+
+#: inc/background.php:350
+msgid "No new images found."
+msgstr ""
+
+#: inc/background.php:351
+#, php-format
+msgid "Added %d."
+msgstr ""
+
+#: inc/background.php:352 inc/background.php:475
+msgid "Missing file"
+msgstr ""
+
+#: inc/background.php:353
+msgid "Search filenames"
+msgstr ""
+
+#: inc/background.php:354
+msgid "Close call"
+msgstr ""
+
+#: inc/background.php:355
+msgid "Parked"
+msgstr ""
+
+#: inc/background.php:356
+msgid "Select visible"
+msgstr ""
+
+#: inc/background.php:357
+#, php-format
+msgid "%d selected"
+msgstr ""
+
+#: inc/background.php:358
+msgid "Apply"
+msgstr ""
+
+#: inc/background.php:359
+msgid "Remove selected"
+msgstr ""
+
+#: inc/background.php:360
+#, php-format
+msgid "Remove %d selected images from this list?"
+msgstr ""
+
+#: inc/background.php:361
+#, php-format
+msgid "Reduce repeats (%d)"
+msgstr ""
+
+#: inc/background.php:362
+msgid "Lower the weight of extra images from each VRChat world to 0.4. Smaller weights stay unchanged."
+msgstr ""
+
+#: inc/background.php:363
+msgid "No matching backgrounds."
+msgstr ""
+
+#: inc/background.php:364
+msgid "Edit as text"
+msgstr ""
+
+#: inc/background.php:365
+msgid "Back to visual editor"
+msgstr ""
+
+#: inc/background.php:366
+msgid "Remove all"
+msgstr ""
+
+#: inc/background.php:367
+msgid "Remove every background from the list? (Nothing is saved until you press Save Settings.)"
+msgstr ""
+
+#: inc/background.php:368
+msgid "No backgrounds yet. The fallback image below will be used."
+msgstr ""
+
+#: inc/background.php:369
+#, php-format
+msgid "Images (%d)"
+msgstr ""
+
+#: inc/background.php:370
+msgid "Color scheme"
+msgstr ""
+
+#: inc/background.php:371
+msgid "Any scheme"
+msgstr ""
+
+#: inc/background.php:372 inc/settings.php:231
+msgid "Light"
+msgstr ""
+
+#: inc/background.php:373 inc/settings.php:232
+msgid "Dark"
+msgstr ""
+
+#: inc/background.php:374
+msgid "Layout"
+msgstr ""
+
+#: inc/background.php:375
+msgid "Phone and desktop"
+msgstr ""
+
+#: inc/background.php:376
+msgid "Phone only"
+msgstr ""
+
+#: inc/background.php:377
+msgid "Desktop only"
+msgstr ""
+
+#: inc/background.php:378
+msgid "Weight"
+msgstr ""
+
+#: inc/background.php:379
+msgid "Preview picks"
+msgstr ""
+
+#: inc/background.php:380
+msgid "Each column shows a sample pick and the chances for a fresh draw. In random link mode the list is used as a fallback."
+msgstr ""
+
+#: inc/background.php:381
+msgid "Phone"
+msgstr ""
+
+#: inc/background.php:382
+msgid "Desktop"
+msgstr ""
+
+#: inc/background.php:383
+msgid "Remove"
+msgstr ""
+
+#: inc/background.php:384
+msgid "Detection finished. Check the tags, then press Save Settings."
+msgstr ""
+
+#: inc/background.php:385
+#, php-format
+msgid "Review the images outlined in yellow (%d) before saving."
+msgstr ""
+
+#: inc/background.php:386
+msgid "Light/dark and phone/desktop are filled in automatically from each image. Adjust them if needed."
+msgstr ""
+
+#: inc/background.php:395
+msgid "Refresh the settings page and try again."
+msgstr ""
+
+#: inc/background.php:424
+msgid "You cannot upload files."
+msgstr ""
+
+#: inc/background.php:428
+#, php-format
+msgid "Maximum upload size is %s."
+msgstr ""
+
+#: inc/background.php:479
+msgid "Could not read this image."
+msgstr ""
+
+#: inc/background.php:495
+msgid "This server cannot create WebP images."
+msgstr ""
+
+#: inc/background.php:507
+msgid "The copy is invalid or out of date. Check the file in uploads."
+msgstr ""
+
+#: inc/background.php:538
+msgid "Folder not found inside wp-content/uploads."
+msgstr ""
+
+#. translators: 1: site name, 2: post title
+#: inc/comments-extras.php:95
+#, php-format
+msgid "[%1$s] New reply on \"%2$s\""
+msgstr ""
+
+#. translators: 1: parent author, 2: reply author, 3: post title, 4: reply content, 5: comment URL, 6: unsubscribe URL
+#: inc/comments-extras.php:98
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"%2$s replied to your comment on \"%3$s\":\n"
+"\n"
+"%4$s\n"
+"\n"
+"View reply: %5$s\n"
+"Unsubscribe from future replies to this comment: %6$s\n"
+msgstr ""
+
+#: inc/comments-extras.php:130
+msgid "You have been unsubscribed from reply notifications for this comment."
+msgstr ""
+
+#: inc/comments-extras.php:131
+msgid "Unsubscribed"
+msgstr ""
+
+#: inc/comments-extras.php:136
+msgid "Invalid or expired unsubscribe link."
+msgstr ""
+
+#: inc/comments-extras.php:137
+msgid "Invalid Link"
+msgstr ""
+
+#: inc/comments-extras.php:162 inc/comments-extras.php:170
+msgid "Your comment is too long."
+msgstr ""
+
+#: inc/comments-extras.php:197
+msgid "Just now"
+msgstr ""
+
+#. translators: %s: human-readable time difference, e.g. "3 days"
+#: inc/comments-extras.php:200
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: inc/legacy-blocks.php:20
+msgid "Alert"
+msgstr ""
+
+#: inc/legacy-blocks.php:21
+msgid "Admonition"
+msgstr ""
+
+#: inc/legacy-blocks.php:22
+msgid "Collapse Block"
+msgstr ""
+
+#: inc/legacy-blocks.php:24
+msgid "Progress Bar"
+msgstr ""
+
+#: inc/legacy-blocks.php:25
+msgid "GitHub Repository Card"
+msgstr ""
+
+#: inc/legacy-blocks.php:26
+msgid "Tab Panel"
+msgstr ""
+
+#: inc/legacy-blocks.php:27
+msgid "Todo List"
+msgstr ""
+
+#: inc/legacy-blocks.php:28
+msgid "Block Settings"
+msgstr ""
+
+#: inc/legacy-blocks.php:29
+msgid "Color"
+msgstr ""
+
+#: inc/legacy-blocks.php:30
+msgid "Icon"
+msgstr ""
+
+#: inc/legacy-blocks.php:31
+msgid "Font Awesome icon name. Leave blank to hide the icon."
+msgstr ""
+
+#: inc/legacy-blocks.php:32
+msgid "View icons"
+msgstr ""
+
+#: inc/legacy-blocks.php:33
+msgid "Title"
+msgstr ""
+
+#: inc/legacy-blocks.php:34
+msgid "Content"
+msgstr ""
+
+#: inc/legacy-blocks.php:35
+msgid "Components"
+msgstr ""
+
+#: inc/legacy-blocks.php:36
+msgid "Status"
+msgstr ""
+
+#: inc/legacy-blocks.php:37
+msgid "Collapsed by Default"
+msgstr ""
+
+#: inc/legacy-blocks.php:38
+msgid "Left Border"
+msgstr ""
+
+#: inc/legacy-blocks.php:39
+msgid "Progress (%)"
+msgstr ""
+
+#: inc/legacy-blocks.php:40
+msgid "Time"
+msgstr ""
+
+#: inc/legacy-blocks.php:41
+msgid "Animations"
+msgstr ""
+
+#: inc/legacy-blocks.php:42
+msgid "Item content…"
+msgstr ""
+
+#: inc/legacy-blocks.php:43
+msgid "+ Add Node"
+msgstr ""
+
+#: inc/legacy-blocks.php:44
+msgid "+ Add Item"
+msgstr ""
+
+#: inc/legacy-blocks.php:45
+msgid "+ Add Tab"
+msgstr ""
+
+#: inc/legacy-blocks.php:46
+msgid "Remove item"
+msgstr ""
+
+#: inc/legacy-blocks.php:47
+msgid "Fade animation when switching"
+msgstr ""
+
+#: inc/legacy-blocks.php:48
+msgid "The repository description appears here."
+msgstr ""
+
+#: inc/legacy-blocks.php:53
+msgid "Argon"
+msgstr ""
+
+#: inc/onboarding.php:54
+msgid "Home"
+msgstr ""
+
+#: inc/onboarding.php:77
+msgid "Could not assign Top Navigation. Please check the menu locations."
+msgstr ""
+
+#: inc/onboarding.php:102
+msgid "An existing page is not public. Review and publish it before adding it to Top Navigation."
+msgstr ""
+
+#: inc/onboarding.php:109 inc/onboarding.php:116
+msgid "You cannot run this setup."
+msgstr ""
+
+#: inc/onboarding.php:130
+msgid "Setup is already running. Check the list again in a moment."
+msgstr ""
+
+#. translators: %s: names of newly created pages and menus.
+#: inc/onboarding.php:133
+#, php-format
+msgid "Created %s."
+msgstr ""
+
+#: inc/onboarding.php:137
+msgid "Top Navigation assigned."
+msgstr ""
+
+#: inc/onboarding.php:139
+msgid "The pages and Top Navigation are already in place."
+msgstr ""
+
+#: inc/onboarding.php:173
+msgid "Set your profile name, photo and bio"
+msgstr ""
+
+#: inc/onboarding.php:174
+msgid "Delete the sample post"
+msgstr ""
+
+#. translators: %s: page name.
+#: inc/onboarding.php:178
+#, php-format
+msgid "Publish the %s page"
+msgstr ""
+
+#: inc/onboarding.php:181
+msgid "Assign Top Navigation"
+msgstr ""
+
+#: inc/onboarding.php:193
+msgid "Get started with Liquid Glass"
+msgstr ""
+
+#: inc/onboarding.php:198
+msgid "To do"
+msgstr ""
+
+#: inc/onboarding.php:211
+msgid "Create missing pages and menu"
+msgstr ""
+
+#: inc/onboarding.php:212
+msgid "Only missing pages are published. Your existing navigation and posts stay in place."
+msgstr ""
+
+#: inc/onboarding.php:214
+msgid "Dismiss setup"
+msgstr ""
+
+#: inc/options.php:36
+msgid "Hey! Who told you about the third click?"
+msgstr ""
+
+#: inc/options.php:37
+msgid "One more spin and I’ll get dizzy @_@"
+msgstr ""
+
+#: inc/options.php:38
+msgid "You found me! Your turn to hide."
+msgstr ""
+
+#: inc/options.php:39
+msgid "That counts as exercise, right?"
+msgstr ""
+
+#: inc/options.php:41
+msgid "You made it! Thanks for reading."
+msgstr ""
+
+#: inc/options.php:42
+msgid "Copied! Off to the clipboard."
+msgstr ""
+
+#: inc/options.php:43
+msgid "I looked under the glass too!"
+msgstr ""
+
+#: inc/options.php:58
+msgid "Triple-click or press Space for a surprise."
+msgstr ""
+
+#: inc/options.php:61
+msgid "Poke the little lost drop"
+msgstr ""
+
+#: inc/post-meta.php:13
+msgid "Liquid Glass Post Options"
+msgstr ""
+
+#: inc/post-meta.php:32
+msgid "Hide reading time"
+msgstr ""
+
+#: inc/post-meta.php:36
+msgid "First image as cover:"
+msgstr ""
+
+#: inc/post-meta.php:38 inc/post-meta.php:46
+msgid "Follow theme setting"
+msgstr ""
+
+#: inc/post-meta.php:39
+msgid "Always"
+msgstr ""
+
+#: inc/post-meta.php:40
+msgid "Never"
+msgstr ""
+
+#: inc/post-meta.php:44
+msgid "Outdated notice:"
+msgstr ""
+
+#: inc/post-meta.php:47
+msgid "Always show"
+msgstr ""
+
+#: inc/post-meta.php:48
+msgid "Never show"
+msgstr ""
+
+#: inc/post-meta.php:52
+msgid "Footer note after post:"
+msgstr ""
+
+#: inc/settings.php:14
+msgid "Personal homepage URL"
+msgstr ""
+
+#: inc/settings.php:17
+msgid "Inherited settings include both the destination and the tab choice."
+msgstr ""
+
+#: inc/settings.php:21
+msgid "Homepage button"
+msgstr ""
+
+#: inc/settings.php:22
+msgid "Avatar"
+msgstr ""
+
+#: inc/settings.php:23
+msgid "Display name"
+msgstr ""
+
+#: inc/settings.php:26
+msgid "Open personal homepage"
+msgstr ""
+
+#: inc/settings.php:27
+msgid "Open custom URL"
+msgstr ""
+
+#: inc/settings.php:28
+msgid "Use button settings"
+msgstr ""
+
+#: inc/settings.php:29
+msgid "Use avatar settings"
+msgstr ""
+
+#: inc/settings.php:30
+msgid "Use name settings"
+msgstr ""
+
+#: inc/settings.php:36
+msgid "Hide button"
+msgstr ""
+
+#: inc/settings.php:36
+msgid "No link"
+msgstr ""
+
+#. translators: %s: profile button, avatar or display name.
+#: inc/settings.php:46
+#, php-format
+msgid "%s custom URL"
+msgstr ""
+
+#: inc/settings.php:55
+msgid "Open in a new tab"
+msgstr ""
+
+#: inc/settings.php:63 inc/settings.php:432
+msgid "Playful effects"
+msgstr ""
+
+#: inc/settings.php:63
+msgid "Enable the effects below. Turning this off keeps your individual choices."
+msgstr ""
+
+#: inc/settings.php:64
+msgid "Avatar tilt"
+msgstr ""
+
+#: inc/settings.php:64
+msgid "Tilt the portrait on hover, focus or touch."
+msgstr ""
+
+#: inc/settings.php:65
+msgid "Avatar surprise"
+msgstr ""
+
+#: inc/settings.php:65
+msgid "Triple-click or press Space for confetti. A single click waits a third of a second before opening the link. Enter opens it immediately."
+msgstr ""
+
+#: inc/settings.php:66
+msgid "Sleepy avatar"
+msgstr ""
+
+#: inc/settings.php:66
+msgid "Let the portrait doze after 45 seconds of quiet."
+msgstr ""
+
+#: inc/settings.php:67
+msgid "Reading buddy"
+msgstr ""
+
+#: inc/settings.php:67
+msgid "A little drop follows the progress bar and thanks you at the end."
+msgstr ""
+
+#: inc/settings.php:68
+msgid "Copy bubble"
+msgstr ""
+
+#: inc/settings.php:68
+msgid "Show a bubble after copying code or a link."
+msgstr ""
+
+#: inc/settings.php:69
+msgid "Sun and moon"
+msgstr ""
+
+#: inc/settings.php:69
+msgid "Spin the icon when switching color schemes."
+msgstr ""
+
+#: inc/settings.php:70
+msgid "Lift-off"
+msgstr ""
+
+#: inc/settings.php:70
+msgid "Launch a drop when returning to the top."
+msgstr ""
+
+#: inc/settings.php:71
+msgid "Lost drop"
+msgstr ""
+
+#: inc/settings.php:71
+msgid "Give the zero on the 404 page a little surprise."
+msgstr ""
+
+#: inc/settings.php:72
+msgid "Tab companion"
+msgstr ""
+
+#: inc/settings.php:72
+msgid "Use the little drop as the browser icon when no site icon is set."
+msgstr ""
+
+#. translators: %s: name of a playful effect.
+#: inc/settings.php:83
+#, php-format
+msgid "%s message"
+msgstr ""
+
+#: inc/settings.php:84
+msgid "One short line per surprise, picked at random."
+msgstr ""
+
+#: inc/settings.php:94
+msgid "Accent Color"
+msgstr ""
+
+#: inc/settings.php:97
+msgid "Primary accent color used for links, focus rings, and active pills."
+msgstr ""
+
+#: inc/settings.php:100
+msgid "Background Images"
+msgstr ""
+
+#: inc/settings.php:103
+msgid "Higher weights make an image more likely to be picked. A weight of 0 keeps it in the list but never picks it. Sync adds new files and keeps existing tags. Local images use smaller WebP copies when possible. In text mode use one line per image in the form URL | light or dark | mobile or desktop | weight. Only the URL is required. Other sites must allow CORS. Leave empty to use the fallback below."
+msgstr ""
+
+#: inc/settings.php:106
+msgid "Fallback Background Image URL"
+msgstr ""
+
+#: inc/settings.php:109
+msgid "Used when the list above is empty. Leave empty to use the bundled default VRChat sky background."
+msgstr ""
+
+#: inc/settings.php:112
+msgid "Background Rotation"
+msgstr ""
+
+#: inc/settings.php:116
+msgid "Keep one image per browser session (recommended)"
+msgstr ""
+
+#: inc/settings.php:117
+msgid "Change every hour"
+msgstr ""
+
+#: inc/settings.php:118
+msgid "Change every day"
+msgstr ""
+
+#: inc/settings.php:119
+msgid "New image on every page (fades in)"
+msgstr ""
+
+#: inc/settings.php:121
+msgid "Keeping the same image while browsing avoids any background change when switching pages."
+msgstr ""
+
+#: inc/settings.php:124
+msgid "Background Source"
+msgstr ""
+
+#: inc/settings.php:128
+msgid "Background Images list"
+msgstr ""
+
+#: inc/settings.php:129
+msgid "Random image link (falls back to the list)"
+msgstr ""
+
+#: inc/settings.php:131
+msgid "A random image link is asked by the server, which records the image it returned so the same image stays while browsing."
+msgstr ""
+
+#: inc/settings.php:134
+msgid "Random Image Link"
+msgstr ""
+
+#: inc/settings.php:137
+msgid "A JSON API returning {\"url\": \"...\", \"tone\": \"dark\", \"title\": \"...\", \"link\": \"...\"} (also url/src/image/imgurl, or data/images arrays), a link that redirects to the chosen image, or a plain-text image URL. Links that send image bytes without revealing the image URL cannot be kept across pages."
+msgstr ""
+
+#: inc/settings.php:140
+msgid "Random Image Link Timeout (ms)"
+msgstr ""
+
+#: inc/settings.php:143
+msgid "How long to wait for the link before falling back to the list (1000 to 10000)."
+msgstr ""
+
+#: inc/settings.php:146
+msgid "Hero Title"
+msgstr ""
+
+#: inc/settings.php:149
+msgid "Defaults to the site title. A title matching the profile name is hidden above the quote."
+msgstr ""
+
+#: inc/settings.php:152
+msgid "Static Hero Subtitle"
+msgstr ""
+
+#: inc/settings.php:155
+msgid "Used when Subtitle Source is set to Static Subtitle (or as fallback)."
+msgstr ""
+
+#: inc/settings.php:158
+msgid "Hero Subtitle Source"
+msgstr ""
+
+#: inc/settings.php:162
+msgid "Custom Quote Bank (random, built-in)"
+msgstr ""
+
+#: inc/settings.php:163
+msgid "Hitokoto API (auto-fallback to Quote Bank)"
+msgstr ""
+
+#: inc/settings.php:164
+msgid "Latest Moment"
+msgstr ""
+
+#: inc/settings.php:165
+msgid "Static Subtitle"
+msgstr ""
+
+#: inc/settings.php:166
+msgid "Custom JSON API URL (auto-fallback)"
+msgstr ""
+
+#: inc/settings.php:168
+msgid "Choose what appears beneath the hero title on the home page."
+msgstr ""
+
+#: inc/settings.php:171
+msgid "Custom Quote Bank"
+msgstr ""
+
+#: inc/settings.php:174
+msgid "One quote per line. Used for Custom Quote Bank mode and automatic offline fallback."
+msgstr ""
+
+#: inc/settings.php:177
+msgid "Custom Quote API URL"
+msgstr ""
+
+#: inc/settings.php:180
+msgid "Optional JSON endpoint returning {\"hitokoto\":\"...\"} or {\"quote\":\"...\"} or {\"text\":\"...\"}."
+msgstr ""
+
+#: inc/settings.php:183
+msgid "Subtitle Typewriter Effect"
+msgstr ""
+
+#: inc/settings.php:186
+msgid "Gently type out the hero subtitle on page load (disabled when prefers-reduced-motion is active)."
+msgstr ""
+
+#: inc/settings.php:189
+msgid "Profile Display Name"
+msgstr ""
+
+#: inc/settings.php:192
+msgid "Shown on the sidebar profile card (defaults to site title)."
+msgstr ""
+
+#: inc/settings.php:195
+msgid "Profile Avatar URL"
+msgstr ""
+
+#: inc/settings.php:198
+msgid "Defaults to the admin Gravatar if empty."
+msgstr ""
+
+#: inc/settings.php:201
+msgid "Profile Bio"
+msgstr ""
+
+#: inc/settings.php:204
+msgid "Short bio displayed beneath the profile name."
+msgstr ""
+
+#: inc/settings.php:208
+msgid "Latest Moments in Sidebar"
+msgstr ""
+
+#: inc/settings.php:211
+msgid "Show the most recent Moment in a small sidebar card."
+msgstr ""
+
+#: inc/settings.php:214
+msgid "Mix Moments into Main Stream"
+msgstr ""
+
+#: inc/settings.php:217
+msgid "Show Moments alongside articles on the home page."
+msgstr ""
+
+#: inc/settings.php:220
+msgid "Comment Length Limit"
+msgstr ""
+
+#: inc/settings.php:223
+msgid "Most characters a comment may have (emoji count as one). 0 removes the limit. Administrators are not limited."
+msgstr ""
+
+#: inc/settings.php:226
+msgid "Default Color Scheme"
+msgstr ""
+
+#: inc/settings.php:230
+msgid "Follow System"
+msgstr ""
+
+#: inc/settings.php:234
+msgid "Visitors can override this at any time from the floating toolbar."
+msgstr ""
+
+#: inc/settings.php:237
+msgid "Glass Clarity"
+msgstr ""
+
+#: inc/settings.php:241
+msgid "Clear (library default)"
+msgstr ""
+
+#: inc/settings.php:242
+msgid "Balanced"
+msgstr ""
+
+#: inc/settings.php:243
+msgid "Frosted (easiest to read)"
+msgstr ""
+
+#: inc/settings.php:245
+msgid "How much of the background shows through the glass. Pick a denser level if text is hard to read over a busy wallpaper."
+msgstr ""
+
+#: inc/settings.php:248
+msgid "Magnetic Pointer"
+msgstr ""
+
+#: inc/settings.php:252
+msgid "Overlay (keep OS cursor)"
+msgstr ""
+
+#: inc/settings.php:253
+msgid "True iPadOS (hide OS cursor)"
+msgstr ""
+
+#: inc/settings.php:254
+msgid "Disabled"
+msgstr ""
+
+#: inc/settings.php:256
+msgid "Desktop mouse only; touch devices and prefers-reduced-motion always use native behavior."
+msgstr ""
+
+#: inc/settings.php:259
+msgid "Font Awesome Icons"
+msgstr ""
+
+#: inc/settings.php:262
+msgid "Load Font Awesome 4.7 so icons like <i class=\"fa fa-home\"></i> in menu titles and Argon blocks show up. On by default for sites that came from Argon."
+msgstr ""
+
+#: inc/settings.php:265
+msgid "Show Reading Time & Word Count"
+msgstr ""
+
+#: inc/settings.php:268
+msgid "Display word count and estimated reading time on posts."
+msgstr ""
+
+#: inc/settings.php:271
+msgid "Author Card After Posts"
+msgstr ""
+
+#: inc/settings.php:274
+msgid "Show a short card with your avatar, name, bio and links at the end of every post. It uses the name, avatar and bio from the Sidebar section."
+msgstr ""
+
+#: inc/settings.php:277
+msgid "First Image as Cover"
+msgstr ""
+
+#: inc/settings.php:280
+msgid "Use the first image in a post as its card cover when no featured image is set."
+msgstr ""
+
+#: inc/settings.php:283
+msgid "Support / Tip Link URL"
+msgstr ""
+
+#: inc/settings.php:286
+msgid "Optional donation link (e.g. Buy Me a Coffee) in the Share & Support menu."
+msgstr ""
+
+#: inc/settings.php:289
+msgid "Support QR Code Image URL"
+msgstr ""
+
+#: inc/settings.php:292
+msgid "Optional QR image in the Share & Support menu."
+msgstr ""
+
+#: inc/settings.php:295
+msgid "Support Note"
+msgstr ""
+
+#: inc/settings.php:298
+msgid "Short message above the donation link or QR code."
+msgstr ""
+
+#: inc/settings.php:301
+msgid "Custom Footer HTML"
+msgstr ""
+
+#: inc/settings.php:304
+msgid "Optional extra links or notice in the floating footer pill."
+msgstr ""
+
+#: inc/settings.php:307
+msgid "Footer Credit Style"
+msgstr ""
+
+#: inc/settings.php:311
+msgid "Full: theme, author and glass library"
+msgstr ""
+
+#: inc/settings.php:312
+msgid "Compact: theme and library names"
+msgstr ""
+
+#: inc/settings.php:313
+msgid "Icons only"
+msgstr ""
+
+#: inc/settings.php:315
+msgid "How the theme and library links look in the footer. The links themselves always stay."
+msgstr ""
+
+#: inc/settings.php:322
+msgid "Liquid Glass Settings"
+msgstr ""
+
+#. Theme Name of the theme
+#: inc/settings.php:323 style.css:2
+msgid "Liquid Glass"
+msgstr ""
+
+#: inc/settings.php:353
+msgid "Invalid JSON payload."
+msgstr ""
+
+#: inc/settings.php:383
+msgid "Comment length must be an integer from 0 to 65525. No settings were saved."
+msgstr ""
+
+#: inc/settings.php:402
+msgid "Profile links cannot refer back to each other. No settings were saved."
+msgstr ""
+
+#: inc/settings.php:410
+msgid "Settings saved."
+msgstr ""
+
+#: inc/settings.php:415
+#, php-format
+msgid "Imported %d option(s)."
+msgstr ""
+
+#: inc/settings.php:429
+msgid "Background"
+msgstr ""
+
+#: inc/settings.php:430
+msgid "Home and profile"
+msgstr ""
+
+#: inc/settings.php:431
+msgid "Reading and footer"
+msgstr ""
+
+#: inc/settings.php:433
+msgid "Advanced"
+msgstr ""
+
+#: inc/settings.php:449
+msgid "Liquid Glass Theme Settings"
+msgstr ""
+
+#: inc/settings.php:451
+msgid "Theme settings"
+msgstr ""
+
+#: inc/settings.php:503
+msgid "Save Settings"
+msgstr ""
+
+#: inc/settings.php:508
+msgid "Backup & Argon Import"
+msgstr ""
+
+#: inc/settings.php:509
+msgid "Export your current Liquid Glass settings or paste either a Liquid Glass JSON or a legacy Argon backup JSON to import."
+msgstr ""
+
+#: inc/settings.php:510
+msgid "Export JSON"
+msgstr ""
+
+#: inc/settings.php:513
+msgid "Import JSON (Liquid Glass or Argon)"
+msgstr ""
+
+#: inc/settings.php:518
+msgid "Import Backup JSON"
+msgstr ""
+
+#: inc/setup.php:46
+msgid "Sidebar Author Links"
+msgstr ""
+
+#: inc/setup.php:47
+msgid "Sidebar Friend Links"
+msgstr ""
+
+#: inc/setup.php:54
+msgid "Sidebar Widgets"
+msgstr ""
+
+#: inc/setup.php:56
+msgid "Widgets displayed in the sidebar."
+msgstr ""
+
+#: inc/setup.php:75 inc/shuoshuo.php:19
+msgid "New Moment"
+msgstr ""
+
+#: inc/setup.php:75
+msgid "Write a post"
+msgstr ""
+
+#: inc/setup.php:400
+msgid "Recent articles"
+msgstr ""
+
+#: inc/setup.php:404 inc/setup.php:405
+msgid "Popular tags"
+msgstr ""
+
+#: inc/shortcodes.php:70
+msgid "Details"
+msgstr ""
+
+#: inc/shuoshuo.php:14 inc/shuoshuo.php:16
+msgid "Moment"
+msgstr ""
+
+#: inc/shuoshuo.php:17 inc/shuoshuo.php:18
+msgid "Add Moment"
+msgstr ""
+
+#: inc/shuoshuo.php:20
+msgid "Edit Moment"
+msgstr ""
+
+#: inc/shuoshuo.php:21
+msgid "View Moment"
+msgstr ""
+
+#: inc/shuoshuo.php:22
+msgid "View Moments"
+msgstr ""
+
+#: inc/shuoshuo.php:24
+msgid "Search Moments"
+msgstr ""
+
+#: inc/shuoshuo.php:25
+msgid "No Moments found."
+msgstr ""
+
+#: inc/shuoshuo.php:26
+msgid "No Moments found in Trash."
+msgstr ""
+
+#: inc/shuoshuo.php:27
+msgid "Moments Archive"
+msgstr ""
+
+#: inc/shuoshuo.php:28
+msgid "Moment Attributes"
+msgstr ""
+
+#: inc/shuoshuo.php:29
+msgid "Insert into Moment"
+msgstr ""
+
+#: inc/shuoshuo.php:30
+msgid "Uploaded to this Moment"
+msgstr ""
+
+#: inc/shuoshuo.php:31
+msgid "Filter Moments"
+msgstr ""
+
+#: inc/shuoshuo.php:32
+msgid "Moments navigation"
+msgstr ""
+
+#: inc/shuoshuo.php:33
+msgid "Moments list"
+msgstr ""
+
+#: inc/shuoshuo.php:34
+msgid "Moment published."
+msgstr ""
+
+#: inc/shuoshuo.php:35
+msgid "Moment published privately."
+msgstr ""
+
+#: inc/shuoshuo.php:36
+msgid "Moment reverted to draft."
+msgstr ""
+
+#: inc/shuoshuo.php:37
+msgid "Moment moved to Trash."
+msgstr ""
+
+#: inc/shuoshuo.php:38
+msgid "Moment scheduled."
+msgstr ""
+
+#: inc/shuoshuo.php:39
+msgid "Moment updated."
+msgstr ""
+
+#: inc/shuoshuo.php:40
+msgid "Moment Link"
+msgstr ""
+
+#: inc/shuoshuo.php:41
+msgid "A link to a Moment."
+msgstr ""
+
+#: inc/shuoshuo.php:73
+msgid "Plain permalinks use query strings, so the Moments archive path may show the home page. Choose Post name or another custom structure to enable the archive URL."
+msgstr ""
+
+#: inc/shuoshuo.php:74
+msgid "Settings → Permalinks"
+msgstr ""
+
+#: template-parts/post-stream.php:35
+msgid "Latest stories"
+msgstr ""
+
+#: template-parts/post-stream.php:49
+msgid "More stories"
+msgstr ""
+
+#. translators: %d: like count
+#: template-parts/shuoshuo-card.php:34 template-parts/shuoshuo-card.php:35
+#, php-format
+msgid "Like (%d)"
+msgstr ""
+
+#: template-parts/shuoshuo-card.php:41
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Author of the theme
+#: style.css:4
+msgid "TW527E"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://github.com/TW527E"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
+msgstr ""

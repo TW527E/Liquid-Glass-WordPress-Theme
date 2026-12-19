@@ -132,14 +132,11 @@ function liquid_glass_track_post_views(): void {
 	if (is_admin() || is_preview() || is_robots() || !is_singular(array('post', 'page', 'shuoshuo'))) {
 		return;
 	}
-	if (function_exists('pvc_get_post_views')) {
-		return;
-	}
 	if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || liquid_glass_is_bot_request()) {
 		return;
 	}
 	$id = get_queried_object_id();
-	if (!$id) {
+	if (!liquid_glass_can_count_view($id)) {
 		return;
 	}
 	$purpose = ($_SERVER['HTTP_SEC_PURPOSE'] ?? '') . ' ' . ($_SERVER['HTTP_PURPOSE'] ?? '');
@@ -153,7 +150,7 @@ function liquid_glass_track_post_views(): void {
 	if (preg_match('/\bprefetch\b/i', $purpose)) {
 		return;
 	}
-	liquid_glass_bump_post_views($id);
+	liquid_glass_increment_meta('post', $id, 'views');
 }
 add_action('wp_head', 'liquid_glass_track_post_views', 40);
 
@@ -162,9 +159,16 @@ function liquid_glass_is_bot_request(): bool {
 	return $ua !== '' && (bool) preg_match('/bot|crawl|spider|slurp|mediapartners/i', $ua);
 }
 
-function liquid_glass_bump_post_views(int $id): void {
-	$count = (int) get_post_meta($id, 'views', true);
-	update_post_meta($id, 'views', $count + 1);
+function liquid_glass_can_read_public_post(int $id): bool {
+	$post = $id > 0 ? get_post($id) : null;
+	return $post instanceof WP_Post && $post->post_status === 'publish'
+		&& is_post_publicly_viewable($post) && !post_password_required($post)
+		&& (!is_user_logged_in() || current_user_can('read_post', $id));
+}
+
+function liquid_glass_can_count_view(int $id): bool {
+	return !function_exists('pvc_get_post_views') && liquid_glass_can_read_public_post($id)
+		&& in_array(get_post_type($id), array('post', 'page', 'shuoshuo'), true);
 }
 
 /** Counts a view for a prerendered page once it is actually shown. */
@@ -172,15 +176,14 @@ function liquid_glass_ajax_view(): void {
 	$id = isset($_GET['id']) ? absint($_GET['id']) : 0;
 	if (
 		($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
-		|| !$id
 		|| liquid_glass_is_bot_request()
-		|| get_post_status($id) !== 'publish'
-		|| !in_array(get_post_type($id), array('post', 'page', 'shuoshuo'), true)
-		|| post_password_required($id)
+		|| !liquid_glass_can_count_view($id)
 	) {
 		wp_send_json_error(null, 400);
 	}
-	liquid_glass_bump_post_views($id);
+	if (liquid_glass_increment_meta('post', $id, 'views') === null) {
+		wp_send_json_error(null, 500);
+	}
 	wp_send_json_success();
 }
 add_action('wp_ajax_nopriv_liquid_glass_view', 'liquid_glass_ajax_view');
@@ -248,6 +251,85 @@ function liquid_glass_increment_meta(string $type, int $object_id, string $key):
 		$key
 	));
 	return $count === null ? null : (int) $count;
+}
+
+/**
+ * The visitor's address. Behind Cloudflare (proxy or Tunnel) REMOTE_ADDR is the edge or the local
+ * connector, shared by many visitors, so trust CF-Connecting-IP only when the request really came
+ * from Cloudflare's published ranges or a private/loopback hop.
+ */
+function liquid_glass_client_ip(): string {
+	$remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+	$header = trim((string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''));
+	if ($header === '' || !filter_var($header, FILTER_VALIDATE_IP) || !filter_var($remote, FILTER_VALIDATE_IP)) {
+		return $remote;
+	}
+	$private = !filter_var($remote, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+	$ranges  = apply_filters('liquid_glass_trusted_proxies', array(
+		'173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
+		'108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
+		'162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+		'2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
+		'2a06:98c0::/29', '2c0f:f248::/32',
+	));
+	if ($private) {
+		return $header;
+	}
+	$bin = inet_pton($remote);
+	foreach ((array) $ranges as $cidr) {
+		[$net, $bits] = array_pad(explode('/', (string) $cidr, 2), 2, null);
+		$net_bin = @inet_pton((string) $net);
+		if ($net_bin === false || strlen($net_bin) !== strlen($bin)) {
+			continue;
+		}
+		$bits = $bits === null ? strlen($bin) * 8 : (int) $bits;
+		$bytes = intdiv($bits, 8);
+		$rest  = $bits % 8;
+		if (substr($bin, 0, $bytes) !== substr($net_bin, 0, $bytes)) {
+			continue;
+		}
+		if ($rest === 0 || ((ord($bin[$bytes]) ^ ord($net_bin[$bytes])) & (0xFF << (8 - $rest)) & 0xFF) === 0) {
+			return $header;
+		}
+	}
+	return $remote;
+}
+
+/** Serialize each visitor's checks so concurrent requests cannot count the same vote twice. */
+function liquid_glass_record_vote(string $type, int $id, string $key): void {
+	global $wpdb;
+	$address = is_user_logged_in() ? 'user:' . get_current_user_id() : liquid_glass_client_ip();
+	$visitor = is_user_logged_in() ? $address : $address . ':' . ($_SERVER['HTTP_USER_AGENT'] ?? '');
+	$voted   = 'lg_vote_' . wp_hash($visitor . ':' . $type . ':' . $id);
+	$rate    = 'lg_votes_' . wp_hash($wpdb->prefix . ':' . $address);
+	if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)', $rate)) !== 1) {
+		wp_send_json_error(null, 429);
+	}
+	try {
+		$recent = (int) get_transient($rate);
+		$count  = null;
+		if ($recent < 20 && set_transient($rate, $recent + 1, MINUTE_IN_SECONDS)) {
+			if (get_transient($voted)) {
+				// The privacy check may have cached the count before a concurrent vote finished.
+				wp_cache_delete($id, $type . '_meta');
+				$count = (int) get_metadata($type, $id, $key, true);
+			} elseif (set_transient($voted, 1, DAY_IN_SECONDS)) {
+				$count = liquid_glass_increment_meta($type, $id, $key);
+				if ($count === null) {
+					delete_transient($voted);
+				}
+			}
+		}
+	} finally {
+		$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $rate));
+	}
+	if ($recent >= 20) {
+		wp_send_json_error(null, 429);
+	}
+	if ($count === null) {
+		wp_send_json_error(null, 500);
+	}
+	wp_send_json_success(array('count' => $count));
 }
 
 /**

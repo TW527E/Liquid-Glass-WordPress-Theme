@@ -15,10 +15,16 @@ if (!defined('ABSPATH')) {
  * @return WP_Comment[]
  */
 function liquid_glass_sort_pinned_comments(array $comments): array {
-	usort($comments, function (WP_Comment $a, WP_Comment $b): int {
-		if ((int) $a->comment_parent !== 0 || (int) $b->comment_parent !== 0) {
-			return 0;
+	$roots = $replies = array();
+	foreach ($comments as $comment) {
+		if ((int) $comment->comment_parent === 0) {
+			$roots[] = $comment;
+		} else {
+			$replies[] = $comment;
 		}
+	}
+	$newest_first = is_page_template('msgboard.php') || get_option('comment_order') === 'desc';
+	usort($roots, static function (WP_Comment $a, WP_Comment $b) use ($newest_first): int {
 		$ap = get_comment_meta((int) $a->comment_ID, 'pinned', true) === 'true' ? 1 : 0;
 		$bp = get_comment_meta((int) $b->comment_ID, 'pinned', true) === 'true' ? 1 : 0;
 		if ($ap !== $bp) {
@@ -26,9 +32,9 @@ function liquid_glass_sort_pinned_comments(array $comments): array {
 		}
 		$order = strcmp((string) $a->comment_date_gmt, (string) $b->comment_date_gmt);
 		// The guestbook reads newest first (its form sits on top); pinned messages still lead.
-		return is_page_template('msgboard.php') ? -$order : $order;
+		return $newest_first ? -$order : $order;
 	});
-	return $comments;
+	return array_merge($roots, $replies);
 }
 add_filter('comments_array', 'liquid_glass_sort_pinned_comments', 20);
 
@@ -144,35 +150,37 @@ function liquid_glass_comment_max_length(): int {
 	return max(0, min(65525, (int) lg_opt('comment_max_length', '1000')));
 }
 
-/**
- * Enforce the limit server-side through core's own length check ("Your comment is too long.").
- */
-function liquid_glass_comment_field_max_lengths(array $lengths): array {
+// Core checks the database byte limit separately. Count Unicode code points like the form.
+function liquid_glass_comment_too_long(string $content): bool {
 	$max = liquid_glass_comment_max_length();
-	if ($max > 0) {
-		$lengths['comment_content'] = min((int) ($lengths['comment_content'] ?? 65525), $max);
-	}
-	return $lengths;
+	return $max > 0 && mb_strlen($content, 'UTF-8') > $max;
 }
-add_filter('wp_get_comment_fields_max_lengths', 'liquid_glass_comment_field_max_lengths');
 
-/**
- * Hearts on comments: one per comment per browser (remembered client-side), counted in the
- * comment meta key `lg_likes`.
- */
+add_filter('pre_comment_approved', function ($approved, array $data) {
+	$rest = function_exists('wp_is_rest_endpoint') ? wp_is_rest_endpoint() : (defined('REST_REQUEST') && REST_REQUEST);
+	if (!$rest && !is_wp_error($approved) && liquid_glass_comment_too_long(wp_unslash($data['comment_content'] ?? ''))) {
+		return new WP_Error('comment_content_column_length', __('Your comment is too long.', 'liquid-glass'), 400);
+	}
+	return $approved;
+}, 10, 2);
+
+// REST passes unslashed data and can skip wp_allow_comment().
+add_filter('rest_pre_insert_comment', function ($data) {
+	if (is_array($data) && liquid_glass_comment_too_long($data['comment_content'] ?? '')) {
+		return new WP_Error('comment_content_column_length', __('Your comment is too long.', 'liquid-glass'), array('status' => 400));
+	}
+	return $data;
+});
+
 function liquid_glass_like_comment(): void {
 	check_ajax_referer('lg_comment_like', 'nonce');
 	$comment_id = isset($_POST['comment_id']) ? absint($_POST['comment_id']) : 0;
 	$comment    = $comment_id ? get_comment($comment_id) : null;
-	if (!$comment instanceof WP_Comment || $comment->comment_approved !== '1' || get_post_status((int) $comment->comment_post_ID) !== 'publish'
+	if (!$comment instanceof WP_Comment || $comment->comment_approved !== '1' || !liquid_glass_can_read_public_post((int) $comment->comment_post_ID)
 		|| !liquid_glass_can_view_private_comment($comment_id)) {
 		wp_send_json_error(array('message' => 'invalid comment'), 400);
 	}
-	$count = liquid_glass_increment_meta('comment', $comment_id, 'lg_likes');
-	if ($count === null) {
-		wp_send_json_error(array('message' => 'like write failed'), 500);
-	}
-	wp_send_json_success(array('count' => $count));
+	liquid_glass_record_vote('comment', $comment_id, 'lg_likes');
 }
 add_action('wp_ajax_lg_like_comment', 'liquid_glass_like_comment');
 add_action('wp_ajax_nopriv_lg_like_comment', 'liquid_glass_like_comment');

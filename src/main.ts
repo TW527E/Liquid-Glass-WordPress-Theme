@@ -45,6 +45,7 @@ declare global {
   interface Window {
     __liquidGlass?: LiquidGlass;
     LiquidGlassTheme?: ThemeConfig;
+    turnstile?: { reset(widget: HTMLElement): void };
   }
 }
 
@@ -146,9 +147,15 @@ function setBgView(active: boolean, trigger?: HTMLElement): void {
     el.hidden = !active;
   });
   if (active && !wasActive) {
-    bgViewTrigger = trigger ?? (document.activeElement as HTMLElement | null);
-    // Keep focus on the toggle itself: it stays in place and now returns to the page.
-    if (!trigger) document.querySelector<HTMLElement>(".lg-toolbar [data-bg-view]")?.focus();
+    const drawer = trigger?.closest("dialog");
+    bgViewTrigger = drawer ? document.querySelector("[data-drawer-open]") : trigger ?? null;
+    const focusReturn = () => {
+      if (html.classList.contains("is-bg-view")) {
+        document.querySelector<HTMLElement>(".lg-toolbar [data-bg-view]")?.focus({ preventScroll: true });
+      }
+    };
+    if (drawer) drawer.addEventListener("close", focusReturn, { once: true });
+    else focusReturn();
   } else if (!active && wasActive) {
     bgViewTrigger?.focus({ preventScroll: true });
     bgViewTrigger = null;
@@ -174,7 +181,6 @@ export function announce(text: string): void {
 
 let pageListeners: AbortController | null = null;
 let currentTheme: ThemeMode = "auto";
-let isLite = false;
 let shuffleBackground: (() => void) | null = null;
 
 function syncFxMotion(lite: boolean): void {
@@ -222,8 +228,7 @@ function initTheme(): void {
 
   shuffleBackground = initBackground(signal);
 
-  isLite = readSavedLite();
-  if (isLite) glass.setLite(true);
+  if (readSavedLite()) glass.setLite(true);
 
   document.addEventListener(
     "keydown",
@@ -262,8 +267,14 @@ function initPage(): void {
     btn.addEventListener("click", () => shuffleBackground?.(), { signal });
   });
 
-  syncLiteButtons(isLite);
-  syncFxMotion(isLite);
+  const syncLite = () => {
+    const lite = glass.isLite();
+    syncLiteButtons(lite);
+    syncFxMotion(lite);
+  };
+  document.addEventListener("lg:lite", syncLite, { signal });
+  document.addEventListener("lg:full", syncLite, { signal });
+  syncLite();
 
   // Theme Auto / Light / Dark cycler
   document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
@@ -285,10 +296,8 @@ function initPage(): void {
     btn.addEventListener(
       "click",
       () => {
-        isLite = !isLite;
+        const isLite = !glass.isLite();
         glass.setLite(isLite);
-        syncLiteButtons(isLite);
-        syncFxMotion(isLite);
         try {
           if (isLite) localStorage.setItem(LITE_STORAGE_KEY, "1");
           else localStorage.removeItem(LITE_STORAGE_KEY);
@@ -483,6 +492,9 @@ function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void 
   });
 }
 
+// On a direct load the plugin already binds a delegated reply handler at DOMContentLoaded.
+const initialTurnstile = !!document.querySelector(".comment-form .cf-turnstile");
+
 /**
  * The comment form starts small: just the message box. Name, email and website unfold once the
  * visitor starts writing, unless the browser already remembers them (then they stay folded
@@ -491,7 +503,20 @@ function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void 
 function initCommentForm(signal: AbortSignal, i18n: { commentAs?: string; change?: string } = {}): void {
   const form = document.querySelector<HTMLFormElement>(".lg-comment-form");
   const message = form?.querySelector<HTMLTextAreaElement>("#comment");
-  if (!form || !message || !form.querySelector(".lg-comment-form__field--id")) return;
+  if (!form || !message) return;
+  const widget = form.querySelector<HTMLElement>(".cf-turnstile");
+  if (widget && !initialTurnstile) {
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest(".comment-reply-link, #cancel-comment-reply-link")) {
+        // Newer Simple Turnstile versions already reset moved widgets in a MutationObserver.
+        if (!("cfturnstileMoved" in widget)) window.turnstile?.reset(widget);
+      }
+    }, { signal });
+  }
+  if (!form.querySelector(".lg-comment-form__field--id")) return;
+  form.querySelector(".lg-comment-form__as")?.remove();
+  form.classList.remove("is-compact", "is-known");
+  if (form.hasAttribute("data-editing-identity")) return;
   const required = [...form.querySelectorAll<HTMLInputElement>(".lg-comment-form__field--id input[required]")];
   // A remembered commenter has nothing to fill in; keep the form compact for them.
   const name = form.querySelector<HTMLInputElement>("#author");
@@ -508,7 +533,8 @@ function initCommentForm(signal: AbortSignal, i18n: { commentAs?: string; change
     change.addEventListener(
       "click",
       () => {
-        form.classList.remove("is-known");
+        form.setAttribute("data-editing-identity", "");
+        form.classList.remove("is-known", "is-compact");
         as.remove();
         name.focus();
       },

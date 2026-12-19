@@ -52,8 +52,8 @@ function liquid_glass_post_series(int $post_id): ?array {
 	$posts = get_posts(array(
 		'post_type'      => 'post',
 		'post_status'    => 'publish',
-		'posts_per_page' => 100,
-		'orderby'        => 'date',
+		'posts_per_page' => -1,
+		'orderby'        => 'date ID',
 		'order'          => 'ASC',
 		'tax_query'      => array(array('taxonomy' => 'lg_series', 'field' => 'term_id', 'terms' => $term->term_id)), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 	));

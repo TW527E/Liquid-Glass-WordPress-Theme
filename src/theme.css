@@ -726,6 +726,18 @@ body.admin-bar .lg-sidebar {
   overflow: hidden;
 }
 
+.lg-post-card--featured.has-cover .lg-post-card__kicker {
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: #fff;
+  background: rgb(8 8 16 / 0.65);
+}
+
+.lg-post-card--featured.has-cover .lg-post-card__kicker .lg-badge {
+  background: transparent;
+}
+
 .lg-post-card--featured.has-cover .lg-post-card__title a,
 .lg-post-card--featured.has-cover .lg-post-card__cat,
 .lg-post-card--featured.has-cover .lg-post-card__title a:hover {
@@ -844,7 +856,6 @@ body.admin-bar .lg-reading__rail .lg-toc {
 /* Colour block for posts without a photo where a picture slot exists (cover story, side
    stories). In the waterfall a text-only post shows no stand-in at all. */
 .lg-post-card__cover-link.lg-post-card__art {
-  position: relative;
   display: block;
   overflow: hidden;
   background:
@@ -919,6 +930,13 @@ body.admin-bar .lg-reading__rail .lg-toc {
 @media (prefers-reduced-motion: reduce) {
   .lg-profile__portrait.has-tilt .lg-profile__avatar {
     transition-duration: 0.01ms;
+  }
+
+  .lg-post-card__art-glyph,
+  .lg-post-card__cover,
+  .lg-related__thumb img {
+    transform: none !important;
+    transition: none !important;
   }
 }
 

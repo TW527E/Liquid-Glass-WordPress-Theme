@@ -553,8 +553,8 @@ export function initToc(signal: AbortSignal, i18n: FeatureI18n & { tocToggle?: s
   update();
 }
 
-// Module state survives a back/forward-cache restore, so the sidebar home of the TOC is never lost.
-let tocHome: Comment | null = null;
+// Keep the original position on BFCache restore, without retaining pages the router removed.
+const tocHomes = new WeakMap<HTMLElement, Comment>();
 const MOBILE_MQ = "(max-width: 959px)";
 
 /**
@@ -566,9 +566,11 @@ function placeToc(toc: HTMLElement, signal: AbortSignal): void {
   const slot = document.querySelector<HTMLElement>("[data-lg-toc-slot]");
   const reading = rail?.closest<HTMLElement>(".lg-reading");
 
+  let tocHome = tocHomes.get(toc);
   if (!tocHome) {
     tocHome = document.createComment("lg-toc-home");
     toc.before(tocHome);
+    tocHomes.set(toc, tocHome);
   }
   reading?.classList.add("has-rail");
   const mq = window.matchMedia(MOBILE_MQ);

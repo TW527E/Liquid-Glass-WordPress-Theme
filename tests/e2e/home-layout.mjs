@@ -2,7 +2,12 @@
 // Home page: magazine front + balanced waterfall, whole-card clicks, Back during a page switch,
 // and comment hearts.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { launchBrowser, openPage, BASE_URL, waitForTheme } from "./lib/playwright.mjs";
+
+// The server remembers a heart per visitor for a day; forget test votes so the suite can rerun.
+const wp = (php) => execFileSync("docker", ["compose", "--profile", "cli", "run", "--rm", "-T", "wpcli", "eval", php], { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+const forgetVotes = () => wp(`global $wpdb; $wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_%lg\\_vote%'");`);
 
 const browser = await launchBrowser();
 try {
@@ -74,6 +79,8 @@ try {
     await page.reload({ waitUntil: "load" });
     await waitForTheme(page);
     const heart = page.locator(".lg-comment__like").first();
+    const commentId = Number(await heart.getAttribute("data-like-comment"));
+    forgetVotes();
     const before = Number((await heart.locator(".lg-comment__like-count").textContent()) || 0);
     await heart.click();
     await page.waitForFunction(() => document.querySelector(".lg-comment__like")?.getAttribute("aria-pressed") === "true");
@@ -82,6 +89,8 @@ try {
     await heart.click();
     await page.waitForTimeout(400);
     assert.equal(Number(await heart.locator(".lg-comment__like-count").textContent()), after, "a second tap must not count again");
+    wp(`update_comment_meta(${commentId}, 'lg_likes', ${before});`);
+    forgetVotes();
   } else {
     console.log("home-layout: no post with comments, heart check skipped");
   }

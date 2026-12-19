@@ -94,54 +94,64 @@ function mergeHead(next: Document): Promise<unknown> {
   return Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 3000))]);
 }
 
-/** Scripts inserted with innerHTML/importNode do not run; recreate them so they do. */
-function activateScripts(root: ParentNode): void {
-  for (const old of root.querySelectorAll<HTMLScriptElement>("script")) {
-    const type = old.type.trim().toLowerCase();
-    if (type && !/^(?:text\/javascript|application\/javascript|module)$/.test(type)) continue;
-    const s = document.createElement("script");
-    for (const { name, value } of old.attributes) s.setAttribute(name, value);
-    s.textContent = old.textContent;
-    old.replaceWith(s);
-  }
+const PAGE_METADATA = [
+  "link[rel~='canonical'], link[rel~='shortlink'], link[rel~='alternate'], link[rel~='prev'], link[rel~='next']",
+  "meta[name='description'], meta[name='robots'], meta[property^='og:'], meta[property^='article:']",
+  "meta[name^='twitter:'], script[type='application/ld+json']",
+].join(", ");
+
+function syncMetadata(next: Document): void {
+  document.head.querySelectorAll(PAGE_METADATA).forEach((el) => el.remove());
+  next.head.querySelectorAll(PAGE_METADATA).forEach((el) => document.head.append(document.importNode(el, true)));
 }
 
-/** Footer scripts of the new page that are not loaded here yet (e.g. comment-reply on posts). */
+// A second navigation may need a script the first one has appended but not finished loading.
+const pendingScripts = new Map<string, Promise<void>>();
 /** WordPress inline companions of a handle: wp_localize_script, wp_add_inline_script, i18n. */
 const WP_INLINE = /-js-(?:extra|before|after|translations)$/;
 
-/**
- * Bring head and footer scripts up to the next page, in document order: load scripts this
- * document has not run yet, one after another, and run each WordPress inline companion that
- * is new or changed. Plugins put per-page work there, such as Turnstile's render queue, whose
- * widget markup arrives with the swapped content. An unchanged companion already ran here.
- */
-async function loadMissingScripts(next: Document): Promise<void> {
-  const have = new Set([...document.scripts].map((s) => s.src).filter(Boolean));
-  for (const old of next.querySelectorAll<HTMLScriptElement>("body > script, head > script")) {
-    if (old.closest(PAGE)) continue;
+// Imported scripts are inert. Replay page scripts in order, loading each shared WordPress
+// dependency once and rerunning only changed inline companions (e.g. Turnstile's render queue).
+async function loadScripts(next: Document, page: HTMLElement, signal: AbortSignal): Promise<void> {
+  const have = new Set([...document.scripts].filter((s) => !page.contains(s)).map((s) => s.src));
+  const scripts = [
+    ...next.head.querySelectorAll<HTMLScriptElement>(":scope > script"),
+    ...page.querySelectorAll<HTMLScriptElement>("script"),
+    ...next.body.querySelectorAll<HTMLScriptElement>(":scope > script"),
+  ];
+  for (const old of scripts) {
+    if (signal.aborted) return;
     const type = old.type.trim().toLowerCase();
     if (type && !/^(?:text\/javascript|application\/javascript|module)$/.test(type)) continue;
-    if (old.src) {
-      if (have.has(old.src)) continue;
-      have.add(old.src);
-      const s = document.createElement("script");
-      for (const { name, value } of old.attributes) s.setAttribute(name, value);
-      s.async = false;
-      const done = new Promise<void>((resolve) => {
-        s.addEventListener("load", () => resolve(), { once: true });
-        s.addEventListener("error", () => resolve(), { once: true });
-      });
-      document.body.append(s);
-      await done;
-    } else if (WP_INLINE.test(old.id)) {
+    const local = page.contains(old);
+    if (!local && !old.src) {
+      if (!WP_INLINE.test(old.id)) continue;
       const current = document.getElementById(old.id);
       if (current?.textContent === old.textContent) continue;
-      const s = document.createElement("script");
-      for (const { name, value } of old.attributes) s.setAttribute(name, value);
-      s.textContent = old.textContent;
       current?.remove();
-      document.body.append(s);
+    }
+    const src = old.src;
+    if (src && (have.has(src) || pendingScripts.has(src))) {
+      const pending = pendingScripts.get(src);
+      if (pending) await pending;
+      continue;
+    }
+    const s = document.createElement("script");
+    for (const { name, value } of old.attributes) s.setAttribute(name, value);
+    s.textContent = old.textContent;
+    if (src) {
+      have.add(src);
+      s.async = false;
+      pendingScripts.set(src, new Promise<void>((resolve) => {
+        s.addEventListener("load", () => resolve(), { once: true });
+        s.addEventListener("error", () => { s.remove(); resolve(); }, { once: true });
+      }));
+    }
+    if (local) old.replaceWith(s);
+    else document.body.append(s);
+    if (src) {
+      await pendingScripts.get(src);
+      pendingScripts.delete(src);
     }
   }
 }
@@ -176,7 +186,12 @@ function scrollToTarget(url: URL, scrollY: number | null): void {
     window.scrollTo({ top: scrollY, behavior: "instant" });
     return;
   }
-  const id = url.hash ? decodeURIComponent(url.hash.slice(1)) : "";
+  let id = url.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Malformed percent escapes can still be part of a literal ID.
+  }
   const target = id ? document.getElementById(id) : null;
   if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
   else window.scrollTo({ top: 0, behavior: "instant" });
@@ -187,9 +202,15 @@ function rememberScroll(): void {
   history.replaceState(state, "");
 }
 
-async function navigate(url: URL, mode: "push" | "pop" | "replace", scrollY: number | null = null): Promise<void> {
-  if (!hooks) return void location.assign(url.href);
+function cancelNavigation(): void {
   inflight?.abort();
+  inflight = null;
+  document.documentElement.classList.remove("lg-navigating", "lg-glass-wait");
+}
+
+async function navigate(url: URL, mode: "push" | "pop", scrollY: number | null = null): Promise<void> {
+  if (!hooks) return void location.assign(url.href);
+  cancelNavigation();
   const controller = new AbortController();
   inflight = controller;
   document.documentElement.classList.add("lg-navigating");
@@ -207,12 +228,14 @@ async function navigate(url: URL, mode: "push" | "pop" | "replace", scrollY: num
     if (!(res.headers.get("content-type") ?? "").includes("text/html") || !routable(finalUrl)) {
       throw new Error("not a theme page");
     }
-    next = new DOMParser().parseFromString(await res.text(), "text/html");
+    const html = await res.text();
+    if (controller.signal.aborted) return;
+    next = new DOMParser().parseFromString(html, "text/html");
     if (!next.querySelector(PAGE)) throw new Error("no page wrapper");
     await mergeHead(next);
   } catch (error) {
     if (controller.signal.aborted) return;
-    document.documentElement.classList.remove("lg-navigating");
+    cancelNavigation();
     // Let the browser show whatever it is (a redirect to the login page, a file, an error).
     if (mode === "pop") location.reload();
     else location.assign(url.href);
@@ -220,23 +243,20 @@ async function navigate(url: URL, mode: "push" | "pop" | "replace", scrollY: num
     return;
   }
   if (controller.signal.aborted) return;
-  inflight = null;
 
-  if (mode === "push") {
-    rememberScroll();
-    history.pushState({ lgRouter: true, scrollY: 0 } satisfies NavState, "", finalUrl.href);
-  } else if (mode === "replace") {
-    history.replaceState({ lgRouter: true, scrollY: 0 } satisfies NavState, "", finalUrl.href);
-  }
-  // Mark the new page as the current one now, not after the (animated) swap: a Back pressed
-  // during the transition must be seen as leaving this page, or popstate ignores it and the
-  // article ends up shown under the previous page's address.
-  rendered = pageKey(finalUrl);
-
-  const swap = async (): Promise<void> => {
+  let scripts: Promise<void> | undefined;
+  const swap = (): void => {
+    // The transition callback can run after another click or Back. Commit URL and DOM together.
+    if (controller.signal.aborted) return;
+    if (mode === "push") {
+      rememberScroll();
+      history.pushState({ lgRouter: true, scrollY: 0 } satisfies NavState, "", finalUrl.href);
+    } else if (finalUrl.href !== location.href) {
+      history.replaceState(history.state, "", finalUrl.href);
+    }
+    rendered = pageKey(finalUrl);
     const oldPage = document.querySelector<HTMLElement>(PAGE);
     const newPage = document.importNode(next.querySelector<HTMLElement>(PAGE)!, true);
-    activateScripts(newPage);
     if (oldPage) {
       hooks!.beforeSwap(oldPage);
       oldPage.replaceWith(newPage);
@@ -248,10 +268,11 @@ async function navigate(url: URL, mode: "push" | "pop" | "replace", scrollY: num
     const lang = next.documentElement.getAttribute("lang");
     if (lang) document.documentElement.lang = lang;
     syncAdminBar(next);
-    void loadMissingScripts(next);
-    rendered = pageKey(finalUrl);
-    scrollToTarget(finalUrl, scrollY);
+    syncMetadata(next);
+    scripts = loadScripts(next, newPage, controller.signal);
+    if (controller.signal.aborted) return;
     hooks!.afterSwap(newPage);
+    scrollToTarget(finalUrl, scrollY);
   };
 
   const vt = !reducedMotion() && typeof document.startViewTransition === "function"
@@ -260,17 +281,25 @@ async function navigate(url: URL, mode: "push" | "pop" | "replace", scrollY: num
   if (vt) {
     // A transition skipped by a following navigation (a form post, a reload) rejects these.
     vt.finished.catch(() => {});
+    const ready = vt.ready.catch(() => {});
     await vt.updateCallbackDone.catch(() => {});
+    if (controller.signal.aborted) return;
     // Rendering is suppressed inside the update callback, so wait for the glass here instead:
     // hold the old snapshot (paused animation) until the new page's glass has painted.
     const html = document.documentElement;
     html.classList.add("lg-glass-wait");
-    await vt.ready.catch(() => {});
+    await ready;
+    if (controller.signal.aborted) return;
     await hooks.ready();
+    if (controller.signal.aborted) return;
     html.classList.remove("lg-glass-wait");
   } else {
-    await swap();
+    swap();
   }
+  // A script that never answers must not leave the page marked as loading.
+  await Promise.race([scripts, new Promise((r) => setTimeout(r, 5000))]);
+  if (controller.signal.aborted) return;
+  inflight = null;
   document.documentElement.classList.remove("lg-navigating");
 
   const main = document.getElementById("main");
@@ -295,6 +324,7 @@ export function initRouter(h: RouterHooks): void {
   if (!history.state?.lgRouter) history.replaceState({ ...(history.state ?? {}), lgRouter: true, scrollY: window.scrollY }, "");
   // A full reload or leaving the site should restore scroll the browser's way.
   window.addEventListener("pagehide", () => {
+    cancelNavigation();
     rememberScroll();
     history.scrollRestoration = "auto";
   });
@@ -318,8 +348,10 @@ export function initRouter(h: RouterHooks): void {
     const link = linkFromEvent(e);
     if (!link) return;
     const url = new URL(link.href, location.href);
-    if (!routable(url) || samePageHash(url)) return;
-    if (url.href === location.href) {
+    if (!routable(url)) return;
+    if (pageKey(url) === rendered && (samePageHash(url) || url.href === location.href)) {
+      if (inflight) cancelNavigation();
+      if (samePageHash(url)) return;
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" });
       return;
@@ -347,7 +379,10 @@ export function initRouter(h: RouterHooks): void {
     const state = e.state as NavState | null;
     const url = new URL(location.href);
     // A fragment entry within the page that is already shown: the browser scrolls by itself.
-    if (pageKey(url) === rendered) return;
+    if (pageKey(url) === rendered) {
+      if (inflight) cancelNavigation();
+      return;
+    }
     void navigate(url, "pop", state?.lgRouter ? state.scrollY : null);
   });
 }
