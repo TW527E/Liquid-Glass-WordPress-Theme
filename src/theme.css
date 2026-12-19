@@ -681,12 +681,21 @@ body.admin-bar .lg-sidebar {
   height: auto;
 }
 
-/* A scrim under the words: the title stays readable on a bright photo. */
+/* A scrim under the words keeps the title readable on a bright photo; above it, a soft glass
+   sheen follows the same light as every other card (the library moves --mx / --my with the
+   pointer). */
+.lg-post-card--featured {
+  --lg-sheen-x: var(--mx, 30%);
+  --lg-sheen-y: var(--my, 20%);
+}
+
 .lg-post-card--featured.has-cover > .lg-post-card__cover-link::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(8 8 16 / 0.84), rgb(8 8 16 / 0.42) 46%, rgb(8 8 16 / 0) 76%);
+  background:
+    radial-gradient(60% 55% at var(--lg-sheen-x) var(--lg-sheen-y), rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 70%),
+    linear-gradient(to top, rgb(8 8 16 / 0.84), rgb(8 8 16 / 0.42) 46%, rgb(8 8 16 / 0) 76%);
 }
 
 .lg-post-card--featured > .lg-post-card__body {
@@ -1413,11 +1422,13 @@ body.admin-bar .lg-reading__rail .lg-toc {
   padding: 32px 34px;
 }
 
-/* Reading surface: long text sits on a calmer, more opaque pane than the rest of the glass, so
-   a busy background photo never moves behind the words. The rim still refracts. */
+/* Reading surface: long text sits on a calmer pane than the rest of the glass, so a busy
+   background photo never fights the words. The rim still refracts. */
 .lg-article.lg-glass {
-  --lg-blur: 32px;
-  --lg-glass: color-mix(in srgb, var(--lg-glass-solid) 80%, transparent);
+  --lg-blur: 30px;
+  /* Follows Appearance → Liquid Glass → Glass Clarity: Clear stays see-through (the heavier blur
+     keeps the words readable), Frosted is the calmest. */
+  --lg-glass: color-mix(in srgb, var(--lg-glass-solid) var(--lg-read-mix, 56%), transparent);
 }
 
 .lg-article__cover-wrap {
@@ -1748,6 +1759,8 @@ body.admin-bar .lg-reading__rail .lg-toc {
 }
 
 /* The message itself: a chat bubble whose tail points at the avatar. */
+/* A small pane of glass: light through it, a bright top edge, a soft shadow. The author's own
+   replies are tinted with the accent colour. */
 .lg-comment__bubble {
   position: relative;
   width: fit-content;
@@ -1755,11 +1768,17 @@ body.admin-bar .lg-reading__rail .lg-toc {
   min-width: 6rem;
   padding: 11px 16px;
   border-radius: 4px 18px 18px 18px;
-  background: var(--inner);
+  background: color-mix(in srgb, var(--lg-glass-solid) 46%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  box-shadow:
+    0 6px 18px rgb(20 24 40 / 0.07),
+    inset 0 1px 0 var(--lg-edge),
+    inset 0 -1px 0 var(--lg-edge-dim);
 }
 
 .lg-comment.is-by-author > .lg-comment__body .lg-comment__bubble {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 16%, color-mix(in srgb, var(--lg-glass-solid) 44%, transparent));
 }
 
 .lg-comment.is-pinned > .lg-comment__body .lg-comment__bubble {
@@ -1829,25 +1848,33 @@ body.admin-bar .lg-reading__rail .lg-toc {
   animation: lg-heart-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
-/* A little ring of sparks around the heart on the tap. */
 .lg-comment__like {
   position: relative;
 }
 
-.lg-comment__like.is-popping::before {
-  content: "";
+/* Glass bubbles that float out of the heart on the tap (spawned by main.ts). */
+.lg-glass-pop {
   position: absolute;
   left: 17px;
   top: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  margin: calc(var(--s, 10px) / -2) 0 0 calc(var(--s, 10px) / -2);
   border-radius: 50%;
   pointer-events: none;
-  box-shadow:
-    0 -14px 0 -1px #ff6b9a, 12px -7px 0 -1px #ffb347, 12px 7px 0 -1px #7cd1ff,
-    0 14px 0 -1px #ff6b9a, -12px 7px 0 -1px #b18cff, -12px -7px 0 -1px #ffd36b;
-  animation: lg-heart-sparks 0.6s ease-out forwards;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.2) 42%, transparent 62%),
+    hsl(var(--h, 340) 88% 66% / 0.6);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.85), 0 3px 8px rgb(224 36 94 / 0.28);
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  backdrop-filter: blur(2px) saturate(180%);
+  animation: lg-glass-pop 1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes lg-glass-pop {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
 }
 
 @keyframes lg-heart-pop {
@@ -1857,14 +1884,9 @@ body.admin-bar .lg-reading__rail .lg-toc {
   100% { transform: scale(1); }
 }
 
-@keyframes lg-heart-sparks {
-  0% { opacity: 1; transform: scale(0.4); }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .lg-comment__like.is-popping .lg-icon,
-  .lg-comment__like.is-popping::before,
+  .lg-glass-pop,
   .lg-comment:target > .lg-comment__body .lg-comment__bubble {
     animation: none;
   }
@@ -3048,22 +3070,23 @@ html.lg-save-data .lg-refract__img {
   cursor: zoom-in;
 }
 
-/* Labels sit straight on the background photo; a small dark wash keeps them readable on a
-   bright one. */
+/* Labels sit straight on the background photo, so each is a small glass capsule: readable on a
+   bright or a dark photo, and the same material as everything else. */
 .lg-section-label {
   display: inline-flex;
   align-self: flex-start;
   width: fit-content;
   margin: 4px 2px 12px;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
-  background: rgb(10 14 28 / 0.28);
-  color: #ffffff;
-  font-size: 14px;
+  background: color-mix(in srgb, var(--lg-glass-solid) 62%, transparent);
+  color: var(--text);
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--lg-edge), inset 0 -1px 0 var(--lg-edge-dim);
 }
 
 .lg-related {
@@ -3196,6 +3219,38 @@ html.lg-save-data .lg-refract__img {
 .lg-series__title a {
   color: var(--text);
   text-decoration: none;
+}
+
+.lg-series__progress {
+  position: relative;
+  height: 10px;
+  margin: 2px 0 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--lg-glass-solid) 40%, transparent);
+  box-shadow: inset 0 1px 2px rgb(20 24 40 / 0.12), inset 0 -1px 0 var(--lg-edge-dim);
+}
+
+/* The filled part is a little bead of tinted glass with a highlight along its top. */
+.lg-series__progress::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p, 0) * 100%);
+  min-width: 10px;
+  border-radius: inherit;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 60%),
+    color-mix(in srgb, var(--accent) 78%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  transition: width 0.6s var(--lg-ease);
+}
+
+.lg-series__count {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .lg-series__list {

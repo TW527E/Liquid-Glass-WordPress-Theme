@@ -3046,3 +3046,8 @@ msgstr "What did you think? 💭"
 
 msgid "Write a message"
 msgstr "Write a message"
+
+#. translators: 1: part number, 2: number of parts
+#, php-format
+msgid "Part %1$d of %2$d"
+msgstr "Part %1$d of %2$d"

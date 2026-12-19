@@ -399,6 +399,26 @@ function saveVoted(key: string, set: Set<string>): void {
   }
 }
 
+/** A handful of small glass bubbles float out of a heart when it is tapped. */
+function popGlassBubbles(host: HTMLElement): void {
+  if (!host.classList.contains("lg-comment__like")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 7; i++) {
+    const b = document.createElement("span");
+    b.className = "lg-glass-pop";
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+    const dist = 28 + Math.random() * 26;
+    b.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    b.style.setProperty("--dy", `${Math.sin(angle) * dist - 6}px`);
+    b.style.setProperty("--s", `${8 + Math.random() * 9}px`);
+    b.style.setProperty("--h", String(Math.round(320 + Math.random() * 60)));
+    b.style.animationDelay = `${Math.random() * 90}ms`;
+    b.setAttribute("aria-hidden", "true");
+    b.addEventListener("animationend", () => b.remove(), { once: true });
+    host.append(b);
+  }
+}
+
 interface VoteOptions {
   selector: string;
   idKey: string;
@@ -431,6 +451,7 @@ function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void 
         // Optimistic pop: the heart reacts on the tap, the count follows the server.
         btn.classList.add("is-popping");
         window.setTimeout(() => btn.classList.remove("is-popping"), 700);
+        popGlassBubbles(btn);
         try {
           const res = await fetch(cfg.ajaxUrl, {
             method: "POST",
