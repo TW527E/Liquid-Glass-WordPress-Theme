@@ -1,0 +1,96 @@
+# Publishes an installable theme zip when the version in style.css changes.
+#
+# A push to main that changes style.css reads its "Version:" line. If no release v<version>
+# exists yet, it builds the assets, packs liquid-glass-<version>.zip (theme files + assets/dist)
+# and creates the release with that zip attached. Versions with a hyphen (2.1.0-beta.1) are
+# marked as pre-releases. Run it by hand from the Actions tab to retry a failed release.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [style.css]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: |
+          version="$(sed -n 's/^Version:[[:space:]]*//p' style.css | head -n1 | tr -d '\r')"
+          if [ -z "$version" ]; then echo "::error::No Version: line in style.css"; exit 1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if released
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: pnpm/action-setup@v4
+        if: steps.exists.outputs.skip == 'false'
+
+      - uses: actions/setup-node@v4
+        if: steps.exists.outputs.skip == 'false'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Build
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm build
+
+      - name: Lint PHP
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          git ls-files '*.php' -z | xargs -0 -n1 php -l > /dev/null
+
+      - name: Package
+        if: steps.exists.outputs.skip == 'false'
+        id: package
+        run: |
+          zip="$(scripts/package-theme.sh release)"
+          # The zip must hold an installable theme: style.css, the built assets and the glass maps.
+          unzip -l "$zip" | grep -q ' liquid-glass/style.css$'
+          unzip -l "$zip" | grep -q ' liquid-glass/assets/dist/liquid-glass-theme.js$'
+          unzip -l "$zip" | grep -q ' liquid-glass/assets/dist/liquid-glass-theme.css$'
+          unzip -l "$zip" | grep -q ' liquid-glass/assets/dist/maps/.*\.png$'
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP: ${{ steps.package.outputs.zip }}
+        run: |
+          pre=""
+          case "$VERSION" in *-*) pre="--prerelease" ;; esac
+          gh release create "$TAG" "$ZIP" \
+            --target "$GITHUB_SHA" \
+            --title "Liquid Glass $VERSION" \
+            --generate-notes \
+            $pre

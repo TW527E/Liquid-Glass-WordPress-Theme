@@ -1,0 +1,3 @@
+# Our own library: take a new release right away instead of waiting out the release-age cooldown.
+minimumReleaseAgeExclude:
+  - "@tw527e/liquid-glass"

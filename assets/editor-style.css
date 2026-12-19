@@ -1,0 +1,91 @@
+/*
+ * Block editor: the same reading typography as a published article (.lg-prose), so what the
+ * writer sees while drafting matches what readers get. Loaded through add_editor_style(), which
+ * scopes every rule to the editor canvas.
+ */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #14161c;
+  overflow-wrap: anywhere;
+}
+
+/* Article column width on the site. */
+.wp-block {
+  max-width: 760px;
+}
+
+.wp-block[data-align="wide"] {
+  max-width: 1000px;
+}
+
+.wp-block[data-align="full"] {
+  max-width: none;
+}
+
+.editor-post-title__input,
+.wp-block-post-title {
+  font-size: 2.2rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+h2,
+h3,
+h4 {
+  margin: 1.75em 0 0.6em;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+a {
+  color: #9c3f14;
+}
+
+blockquote,
+.wp-block-quote {
+  margin: 1em 0;
+  padding: 14px 18px;
+  border-left: 3px solid #9c3f14;
+  border-radius: 0 16px 16px 0;
+  background: rgb(20 22 28 / 0.045);
+  color: #4a4d57;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.16em 0.42em;
+  border-radius: 7px;
+  background: rgb(20 22 28 / 0.065);
+}
+
+pre,
+.wp-block-code {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgb(20 22 28 / 0.065);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+pre code,
+.wp-block-code code {
+  padding: 0;
+  background: none;
+}
+
+img {
+  border-radius: 14px;
+}

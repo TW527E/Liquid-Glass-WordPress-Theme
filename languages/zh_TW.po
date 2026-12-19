@@ -1,0 +1,1876 @@
+# Copyright (C) 2026 TW527E
+# This file is distributed under the GNU General Public License v3.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: Liquid Glass 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/liquid-glass\n"
+"POT-Creation-Date: 2026-12-13T06:20:43+00:00\n"
+"PO-Revision-Date: 2026-12-13 09:39+0800\n"
+"Last-Translator: Liquid Glass contributors\n"
+"Language-Team: Traditional Chinese (Taiwan)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: liquid-glass\n"
+
+#. Theme Name of the theme
+#: style.css:2 inc/settings.php:295
+msgid "Liquid Glass"
+msgstr "Liquid Glass"
+
+#. Description of the theme
+#: style.css:5
+msgid "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
+msgstr "採用 @tw527e/liquid-glass 的現代化 WordPress 液態玻璃佈景主題。"
+
+#. Author of the theme
+#: style.css:3
+msgid "TW527E"
+msgstr "TW527E"
+
+#. Author URI of the theme
+#: style.css:4
+msgid "https://github.com/TW527E"
+msgstr "https://github.com/TW527E"
+
+#: 404.php:15
+msgid "Page not found"
+msgstr "找不到頁面"
+
+#: 404.php:16
+msgid "The page you are looking for may have moved or no longer exists."
+msgstr "你要找的頁面可能已搬移或刪除。"
+
+#: 404.php:22
+msgid "Back to Home"
+msgstr "返回首頁"
+
+#. Template Name of the theme
+#: archive.php:12 inc/onboarding.php:12 inc/shuoshuo.php:13 inc/shuoshuo.php:15 shuoshuo.php:3 shuoshuo.php:22 template-parts/shuoshuo-card.php:24
+msgid "Moments"
+msgstr "動態"
+
+#: archive.php:13
+msgid "Category"
+msgstr "分類"
+
+#: archive.php:14
+msgid "Tag"
+msgstr "標籤"
+
+#: archive.php:15 comments.php:33
+msgid "Author"
+msgstr "作者"
+
+#: archive.php:16
+msgid "Year"
+msgstr "年"
+
+#: archive.php:17
+msgid "Month"
+msgstr "月"
+
+#: archive.php:18
+msgid "Day"
+msgstr "日"
+
+#: archive.php:20
+msgid "Archive"
+msgstr "彙整"
+
+#: archive.php:46
+msgid "No entries found"
+msgstr "找不到項目"
+
+#: archive.php:47
+msgid "There are no published items in this archive yet."
+msgstr "這個彙整還沒有已發佈的項目。"
+
+#: comments.php:36 template-parts/post-card.php:56
+msgid "Pinned"
+msgstr "置頂"
+
+#: comments.php:59
+msgid "Your comment is awaiting moderation."
+msgstr "你的留言正在等待審核。"
+
+#. translators: %s: comment count
+#: comments.php:77
+#, php-format
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] "%s 則留言"
+
+#: comments.php:92
+msgid "Comment navigation"
+msgstr "留言導覽"
+
+#: comments.php:93
+msgid "Older comments"
+msgstr "較早的留言"
+
+#: comments.php:94
+msgid "Newer comments"
+msgstr "較新的留言"
+
+#: comments.php:100
+msgid "Comments are closed."
+msgstr "留言已關閉。"
+
+#: comments.php:122
+#, php-format
+msgid "This comment is %s characters too long."
+msgstr "留言超出字數上限 %s 個字。"
+
+#: comments.php:124
+#, php-format
+msgid "%1$s / %2$s"
+msgstr "%1$s / %2$s"
+
+#: comments.php:129
+msgid "Comment"
+msgstr "留言"
+
+#: comments.php:132
+msgid "Emoji"
+msgstr "表情符號"
+
+#: comments.php:140
+msgid "Notify me by email when someone replies"
+msgstr "有人回覆時以電子郵件通知我"
+
+#: comments.php:145
+msgid "Leave a reply"
+msgstr "留下回覆"
+
+#: comments.php:148
+msgid "Your email address will not be published."
+msgstr "你的電子郵件地址不會公開。"
+
+#: comments.php:151
+msgid "Name"
+msgstr "名稱"
+
+#: comments.php:152
+msgid "Email"
+msgstr "電子郵件"
+
+#: comments.php:153
+msgid "Website"
+msgstr "網站"
+
+#: comments.php:156
+msgid "Post Comment"
+msgstr "送出留言"
+
+#: footer.php:15
+msgid "If this article helped you, consider buying me a coffee."
+msgstr "如果這篇文章對你有幫助，歡迎請我喝杯咖啡。"
+
+#: footer.php:31 sidebar.php:98
+msgid "Table of Contents"
+msgstr "目錄"
+
+#: footer.php:52
+msgid "by TW527E"
+msgstr "由 TW527E 製作"
+
+#: footer.php:58 footer.php:75 single.php:138
+msgid "Share & Support"
+msgstr "分享與贊助"
+
+#: footer.php:61
+msgid "Toggle Lite mode"
+msgstr "切換輕量模式"
+
+#: footer.php:61
+msgid "Toggle Lite mode (reduce glass effects)"
+msgstr "切換輕量模式（減少玻璃效果）"
+
+#: footer.php:64
+msgid "Back to top"
+msgstr "返回頂端"
+
+#: footer.php:118 footer.php:131 inc/assets.php:46
+msgid "Close"
+msgstr "關閉"
+
+#: footer.php:78
+msgid "Copy Link"
+msgstr "複製連結"
+
+#: footer.php:91
+msgid "More…"
+msgstr "更多…"
+
+#: footer.php:97 footer.php:100
+msgid "Support the Author"
+msgstr "贊助作者"
+
+#: footer.php:105
+msgid "Support QR Code"
+msgstr "贊助 QR Code"
+
+#: footer.php:110
+msgid "Buy Me a Coffee"
+msgstr "請我喝杯咖啡"
+
+#: footer.php:117
+msgid "Image preview"
+msgstr "圖片預覽"
+
+#: footer.php:128 sidebar.php:132
+msgid "Navigation"
+msgstr "導覽"
+
+#: footer.php:135
+msgid "Mobile Navigation"
+msgstr "行動版導覽"
+
+#: header.php:38
+msgid "Skip to content"
+msgstr "跳至內容"
+
+#: header.php:52 inc/onboarding.php:40 inc/setup.php:39
+msgid "Top Navigation"
+msgstr "頂端導覽"
+
+#: header.php:65
+msgid "Page controls"
+msgstr "頁面控制項"
+
+#: header.php:66
+msgid "Focus search"
+msgstr "移至搜尋欄"
+
+#: header.php:66 search.php:17
+msgid "Search"
+msgstr "搜尋"
+
+#: header.php:69 inc/assets.php:43
+msgid "Color scheme: Auto"
+msgstr "色彩模式：自動"
+
+#: header.php:69
+msgid "Switch color scheme (Auto / Light / Dark)"
+msgstr "切換色彩模式（自動／淺色／深色）"
+
+#: header.php:75
+msgid "Open navigation menu"
+msgstr "開啟導覽選單"
+
+#: header.php:75
+msgid "Menu"
+msgstr "選單"
+
+#: header.php:79
+msgid "Another background"
+msgstr "換一張背景"
+
+#: header.php:82
+msgid "View background"
+msgstr "只看背景"
+
+#: header.php:82
+msgid "Return to page"
+msgstr "返回頁面"
+
+#: inc/assets.php:39
+msgid "Copy"
+msgstr "複製"
+
+#: inc/assets.php:40
+msgid "Copied"
+msgstr "已複製"
+
+#: inc/assets.php:41
+msgid "Show more"
+msgstr "顯示更多"
+
+#: inc/assets.php:42
+msgid "Show less"
+msgstr "收合"
+
+#: inc/assets.php:44
+msgid "Color scheme: Light"
+msgstr "色彩模式：淺色"
+
+#: inc/assets.php:45
+msgid "Color scheme: Dark"
+msgstr "色彩模式：深色"
+
+#: inc/assets.php:47
+msgid "View image"
+msgstr "檢視圖片"
+
+#: inc/assets.php:48
+msgid "(show or hide)"
+msgstr "（顯示或隱藏）"
+
+#: inc/background.php:330
+msgid "Upload images"
+msgstr "上傳圖片"
+
+#. translators: %s: maximum upload size per file.
+#: inc/background.php:332
+#, php-format
+msgid "Drop images here or browse. JPG, PNG, WebP or AVIF, up to %s each."
+msgstr "把圖片拖到這裡，或點選瀏覽。支援 JPG、PNG、WebP、AVIF，每張最大 %s。"
+
+#. translators: %s: maximum upload size per file.
+#: inc/background.php:334
+#, php-format
+msgid "File exceeds %s. Resize it or import it from a folder in uploads."
+msgstr "檔案超過 %s。請縮小檔案，或放進 uploads 資料夾後用資料夾匯入。"
+
+#: inc/background.php:335 inc/background.php:432
+msgid "Choose a JPG, PNG, WebP or AVIF image."
+msgstr "請選擇 JPG、PNG、WebP 或 AVIF 圖片。"
+
+#: inc/background.php:336
+msgid "Request failed. Refresh the page and try again."
+msgstr "請求失敗，請重新整理頁面再試一次。"
+
+#: inc/background.php:337
+#, php-format
+msgid "Processing images… %1$d of %2$d"
+msgstr "正在處理圖片… 第 %1$d／%2$d 張"
+
+#: inc/background.php:338
+msgid "Optimise existing local images"
+msgstr "優化現有的本機圖片"
+
+#: inc/background.php:339
+#, php-format
+msgid "Image size reduced by %s. Originals are kept."
+msgstr "圖片共縮小了 %s，原圖仍保留。"
+
+#: inc/background.php:340
+msgid "No smaller copies needed."
+msgstr "不需要產生更小的版本。"
+
+#: inc/background.php:341
+msgid "Kept the original."
+msgstr "保留原圖。"
+
+#: inc/background.php:342 inc/onboarding.php:198
+msgid "Done"
+msgstr "完成"
+
+#: inc/background.php:343
+msgid "Add from Media Library"
+msgstr "從媒體庫加入"
+
+#: inc/background.php:344
+msgid "Choose background images"
+msgstr "選擇背景圖片"
+
+#: inc/background.php:345
+msgid "Add to backgrounds"
+msgstr "加入背景"
+
+#: inc/background.php:346
+msgid "Choose an uploads folder"
+msgstr "選擇 uploads 裡的資料夾"
+
+#: inc/background.php:347
+msgid "All uploads"
+msgstr "全部 uploads"
+
+#: inc/background.php:348
+msgid "Sync folder"
+msgstr "同步資料夾"
+
+#: inc/background.php:349
+msgid "Refresh folders"
+msgstr "重新整理資料夾清單"
+
+#: inc/background.php:350
+msgid "No new images found."
+msgstr "沒有找到新圖片。"
+
+#: inc/background.php:351
+#, php-format
+msgid "Added %d."
+msgstr "已加入 %d 張。"
+
+#: inc/background.php:352 inc/background.php:475
+msgid "Missing file"
+msgstr "檔案遺失"
+
+#: inc/background.php:353
+msgid "Search filenames"
+msgstr "搜尋檔名"
+
+#: inc/background.php:354
+msgid "Close call"
+msgstr "待確認"
+
+#: inc/background.php:355
+msgid "Parked"
+msgstr "已停用"
+
+#: inc/background.php:356
+msgid "Select visible"
+msgstr "全選目前顯示的"
+
+#: inc/background.php:357
+#, php-format
+msgid "%d selected"
+msgstr "已選 %d 張"
+
+#: inc/background.php:358
+msgid "Apply"
+msgstr "套用"
+
+#: inc/background.php:359
+msgid "Remove selected"
+msgstr "移除選取的"
+
+#: inc/background.php:360
+#, php-format
+msgid "Remove %d selected images from this list?"
+msgstr "要從清單移除選取的 %d 張圖片嗎？"
+
+#: inc/background.php:361
+#, php-format
+msgid "Reduce repeats (%d)"
+msgstr "降低重複（%d）"
+
+#: inc/background.php:362
+msgid "Lower the weight of extra images from each VRChat world to 0.4. Smaller weights stay unchanged."
+msgstr "把同一個 VRChat 世界多出來的圖片權重降到 0.4，原本就更低的權重不變。"
+
+#: inc/background.php:363
+msgid "No matching backgrounds."
+msgstr "沒有符合條件的背景。"
+
+#: inc/background.php:364
+msgid "Edit as text"
+msgstr "以文字編輯"
+
+#: inc/background.php:365
+msgid "Back to visual editor"
+msgstr "回到視覺化編輯"
+
+#: inc/background.php:366
+msgid "Remove all"
+msgstr "全部移除"
+
+#: inc/background.php:367
+msgid "Remove every background from the list? (Nothing is saved until you press Save Settings.)"
+msgstr "要從清單移除所有背景嗎？（按下「儲存設定」前都不會真的儲存。）"
+
+#: inc/background.php:368
+msgid "No backgrounds yet. The fallback image below will be used."
+msgstr "還沒有背景，會使用下方的備用圖片。"
+
+#: inc/background.php:369
+#, php-format
+msgid "Images (%d)"
+msgstr "圖片（%d）"
+
+#: inc/background.php:370
+msgid "Color scheme"
+msgstr "配色"
+
+#: inc/background.php:371
+msgid "Any scheme"
+msgstr "不限配色"
+
+#: inc/background.php:372 inc/settings.php:231
+msgid "Light"
+msgstr "淺色"
+
+#: inc/background.php:373 inc/settings.php:232
+msgid "Dark"
+msgstr "深色"
+
+#: inc/background.php:374
+msgid "Layout"
+msgstr "版面"
+
+#: inc/background.php:375
+msgid "Phone and desktop"
+msgstr "手機和電腦"
+
+#: inc/background.php:376
+msgid "Phone only"
+msgstr "只限手機"
+
+#: inc/background.php:377
+msgid "Desktop only"
+msgstr "只限電腦"
+
+#: inc/background.php:378
+msgid "Weight"
+msgstr "權重"
+
+#: inc/background.php:379
+msgid "Preview picks"
+msgstr "預覽抽選結果"
+
+#: inc/background.php:380
+msgid "Each column shows a sample pick and the chances for a fresh draw. In random link mode the list is used as a fallback."
+msgstr "每一欄顯示一次抽選範例，以及重新抽選時各張的機率。使用隨機圖片連結時，這份清單是備用來源。"
+
+#: inc/background.php:381
+msgid "Phone"
+msgstr "手機"
+
+#: inc/background.php:382
+msgid "Desktop"
+msgstr "電腦"
+
+#: inc/background.php:383
+msgid "Remove"
+msgstr "移除"
+
+#: inc/background.php:384
+msgid "Detection finished. Check the tags, then press Save Settings."
+msgstr "判斷完成。確認標記後，按「儲存設定」。"
+
+#: inc/background.php:385
+#, php-format
+msgid "Review the images outlined in yellow (%d) before saving."
+msgstr "儲存前請檢查黃框標出的 %d 張圖片。"
+
+#: inc/background.php:386
+msgid "Light/dark and phone/desktop are filled in automatically from each image. Adjust them if needed."
+msgstr "淺色/深色和手機/電腦會依每張圖片自動判斷，需要時可以手動調整。"
+
+#: inc/background.php:395
+msgid "Refresh the settings page and try again."
+msgstr "請重新整理設定頁再試一次。"
+
+#: inc/background.php:424
+msgid "You cannot upload files."
+msgstr "你沒有上傳檔案的權限。"
+
+#: inc/background.php:428
+#, php-format
+msgid "Maximum upload size is %s."
+msgstr "上傳上限為 %s。"
+
+#: inc/background.php:479
+msgid "Could not read this image."
+msgstr "無法讀取這張圖片。"
+
+#: inc/background.php:495
+msgid "This server cannot create WebP images."
+msgstr "這台伺服器無法產生 WebP 圖片。"
+
+#: inc/background.php:507
+msgid "The copy is invalid or out of date. Check the file in uploads."
+msgstr "壓縮版本無效或已過期，請檢查 uploads 裡的檔案。"
+
+#: inc/background.php:538
+msgid "Folder not found inside wp-content/uploads."
+msgstr "在 wp-content/uploads 裡找不到這個資料夾。"
+
+#. translators: 1: site name, 2: post title
+#: inc/comments-extras.php:87
+#, php-format
+msgid "[%1$s] New reply on \"%2$s\""
+msgstr "[%1$s]〈%2$s〉有新回覆"
+
+#. translators: 1: parent author, 2: reply author, 3: post title, 4: reply
+#. content, 5: comment URL, 6: unsubscribe URL
+#: inc/comments-extras.php:90
+#, php-format
+msgid ""
+"Hi %1$s,\n"
+"\n"
+"%2$s replied to your comment on \"%3$s\":\n"
+"\n"
+"%4$s\n"
+"\n"
+"View reply: %5$s\n"
+"Unsubscribe from future replies to this comment: %6$s\n"
+msgstr ""
+"%1$s，你好：\n"
+"\n"
+"%2$s 回覆了你在〈%3$s〉的留言。\n"
+"\n"
+"%4$s\n"
+"\n"
+"查看回覆：%5$s\n"
+"取消訂閱這則留言的回覆通知：%6$s\n"
+
+#: inc/comments-extras.php:122
+msgid "You have been unsubscribed from reply notifications for this comment."
+msgstr "你已取消訂閱這則留言的回覆通知。"
+
+#: inc/comments-extras.php:123
+msgid "Unsubscribed"
+msgstr "已取消訂閱"
+
+#: inc/comments-extras.php:128
+msgid "Invalid or expired unsubscribe link."
+msgstr "取消訂閱連結無效或已過期。"
+
+#: inc/comments-extras.php:129
+msgid "Invalid Link"
+msgstr "連結無效"
+
+#: inc/legacy-blocks.php:20
+msgid "Alert"
+msgstr "提示"
+
+#: inc/legacy-blocks.php:21
+msgid "Admonition"
+msgstr "警示"
+
+#: inc/legacy-blocks.php:22
+msgid "Collapse Block"
+msgstr "可收合區塊"
+
+#. Template Name of the theme
+#: inc/legacy-blocks.php:23 inc/onboarding.php:13 timeline.php:3 timeline.php:31
+msgid "Timeline"
+msgstr "時間軸"
+
+#: inc/legacy-blocks.php:24
+msgid "Progress Bar"
+msgstr "進度列"
+
+#: inc/legacy-blocks.php:25
+msgid "GitHub Repository Card"
+msgstr "GitHub 儲存庫卡片"
+
+#: inc/legacy-blocks.php:26
+msgid "Tab Panel"
+msgstr "分頁面板"
+
+#: inc/legacy-blocks.php:27
+msgid "Todo List"
+msgstr "待辦清單"
+
+#: inc/legacy-blocks.php:28
+msgid "Block Settings"
+msgstr "區塊設定"
+
+#: inc/legacy-blocks.php:29
+msgid "Color"
+msgstr "顏色"
+
+#: inc/legacy-blocks.php:30
+msgid "Icon"
+msgstr "圖示"
+
+#: inc/legacy-blocks.php:31
+msgid "Font Awesome icon name. Leave blank to hide the icon."
+msgstr "輸入 Font Awesome 圖示名稱，留白時不顯示圖示。"
+
+#: inc/legacy-blocks.php:32
+msgid "View icons"
+msgstr "瀏覽圖示"
+
+#: inc/legacy-blocks.php:33
+msgid "Title"
+msgstr "標題"
+
+#: inc/legacy-blocks.php:34
+msgid "Content"
+msgstr "內容"
+
+#: inc/legacy-blocks.php:35
+msgid "Components"
+msgstr "元件"
+
+#: inc/legacy-blocks.php:36
+msgid "Status"
+msgstr "狀態"
+
+#: inc/legacy-blocks.php:37
+msgid "Collapsed by Default"
+msgstr "預設收合"
+
+#: inc/legacy-blocks.php:38
+msgid "Left Border"
+msgstr "左側邊框"
+
+#: inc/legacy-blocks.php:39
+msgid "Progress (%)"
+msgstr "進度（%）"
+
+#: inc/legacy-blocks.php:40
+msgid "Time"
+msgstr "時間"
+
+#: inc/legacy-blocks.php:41
+msgid "Animations"
+msgstr "動畫"
+
+#: inc/legacy-blocks.php:42
+msgid "Item content…"
+msgstr "項目內容…"
+
+#: inc/legacy-blocks.php:43
+msgid "+ Add Node"
+msgstr "＋ 新增節點"
+
+#: inc/legacy-blocks.php:44
+msgid "+ Add Item"
+msgstr "＋ 新增項目"
+
+#: inc/legacy-blocks.php:45
+msgid "+ Add Tab"
+msgstr "＋ 新增分頁"
+
+#: inc/legacy-blocks.php:46
+msgid "Remove item"
+msgstr "移除此項目"
+
+#: inc/legacy-blocks.php:47
+msgid "Fade animation when switching"
+msgstr "切換時淡入"
+
+#: inc/legacy-blocks.php:48
+msgid "The repository description appears here."
+msgstr "儲存庫說明會顯示在這裡。"
+
+#: inc/legacy-blocks.php:53
+msgid "Argon"
+msgstr "Argon"
+
+#. Template Name of the theme
+#: inc/onboarding.php:14 msgboard.php:3 msgboard.php:17
+msgid "Guestbook"
+msgstr "留言板"
+
+#: inc/onboarding.php:54
+msgid "Home"
+msgstr "首頁"
+
+#: inc/onboarding.php:77
+msgid "Could not assign Top Navigation. Please check the menu locations."
+msgstr "無法指定頂部導覽，請檢查選單位置設定。"
+
+#: inc/onboarding.php:102
+msgid "An existing page is not public. Review and publish it before adding it to Top Navigation."
+msgstr "有現有頁面尚未公開，請先檢查並發布，才能加入頂部導覽。"
+
+#: inc/onboarding.php:109 inc/onboarding.php:116
+msgid "You cannot run this setup."
+msgstr "你沒有執行這項設定的權限。"
+
+#: inc/onboarding.php:130
+msgid "Setup is already running. Check the list again in a moment."
+msgstr "設定正在進行中，請稍後再查看清單。"
+
+#. translators: %s: names of newly created pages and menus.
+#: inc/onboarding.php:133
+#, php-format
+msgid "Created %s."
+msgstr "已建立 %s。"
+
+#: inc/onboarding.php:137
+msgid "Top Navigation assigned."
+msgstr "已指定頂部導覽。"
+
+#: inc/onboarding.php:139
+msgid "The pages and Top Navigation are already in place."
+msgstr "頁面和頂部導覽都已經設定好了。"
+
+#: inc/onboarding.php:173
+msgid "Set your profile name, photo and bio"
+msgstr "設定個人名稱、頭像和簡介"
+
+#: inc/onboarding.php:174
+msgid "Delete the sample post"
+msgstr "刪除範例文章"
+
+#. translators: %s: page name.
+#: inc/onboarding.php:178
+#, php-format
+msgid "Publish the %s page"
+msgstr "發布「%s」頁面"
+
+#: inc/onboarding.php:181
+msgid "Assign Top Navigation"
+msgstr "指定頂部導覽"
+
+#: inc/onboarding.php:193
+msgid "Get started with Liquid Glass"
+msgstr "開始使用 Liquid Glass"
+
+#: inc/onboarding.php:198
+msgid "To do"
+msgstr "待辦"
+
+#: inc/onboarding.php:211
+msgid "Create missing pages and menu"
+msgstr "建立缺少的頁面和選單"
+
+#: inc/onboarding.php:212
+msgid "Only missing pages are published. Your existing navigation and posts stay in place."
+msgstr "只會發布缺少的頁面，現有的導覽和文章都不會變動。"
+
+#: inc/onboarding.php:214
+msgid "Dismiss setup"
+msgstr "關閉開站引導"
+
+#: inc/post-meta.php:13
+msgid "Liquid Glass Post Options"
+msgstr "Liquid Glass 文章選項"
+
+#: inc/post-meta.php:32
+msgid "Hide reading time"
+msgstr "隱藏閱讀時間"
+
+#: inc/post-meta.php:36
+msgid "First image as cover:"
+msgstr "以第一張圖片作為封面："
+
+#: inc/post-meta.php:38 inc/post-meta.php:46
+msgid "Follow theme setting"
+msgstr "依照佈景主題設定"
+
+#: inc/post-meta.php:39
+msgid "Always"
+msgstr "一律使用"
+
+#: inc/post-meta.php:40
+msgid "Never"
+msgstr "一律停用"
+
+#: inc/post-meta.php:44
+msgid "Outdated notice:"
+msgstr "文章過期提示："
+
+#: inc/post-meta.php:47
+msgid "Always show"
+msgstr "一律顯示"
+
+#: inc/post-meta.php:48
+msgid "Never show"
+msgstr "一律隱藏"
+
+#: inc/post-meta.php:52
+msgid "Footer note after post:"
+msgstr "文末附註："
+
+#: inc/settings.php:14
+msgid "Personal homepage URL"
+msgstr "個人主頁網址"
+
+#: inc/settings.php:17
+msgid "Inherited settings include both the destination and the tab choice."
+msgstr "沿用其他項目的設定時，會一併套用連結網址與分頁開啟方式。"
+
+#: inc/settings.php:21
+msgid "Homepage button"
+msgstr "主頁按鈕"
+
+#: inc/settings.php:22
+msgid "Avatar"
+msgstr "頭像"
+
+#: inc/settings.php:23
+msgid "Display name"
+msgstr "顯示名稱"
+
+#: inc/settings.php:26
+msgid "Open personal homepage"
+msgstr "前往個人主頁"
+
+#: inc/settings.php:27
+msgid "Open custom URL"
+msgstr "前往自訂網址"
+
+#: inc/settings.php:28
+msgid "Use button settings"
+msgstr "沿用主頁按鈕設定"
+
+#: inc/settings.php:29
+msgid "Use avatar settings"
+msgstr "沿用頭像設定"
+
+#: inc/settings.php:30
+msgid "Use name settings"
+msgstr "沿用顯示名稱設定"
+
+#: inc/settings.php:36
+msgid "Hide button"
+msgstr "隱藏按鈕"
+
+#: inc/settings.php:36
+msgid "No link"
+msgstr "不連結"
+
+#. translators: %s: profile button, avatar or display name.
+#: inc/settings.php:46
+#, php-format
+msgid "%s custom URL"
+msgstr "%s的自訂網址"
+
+#: inc/settings.php:55
+msgid "Open in a new tab"
+msgstr "在新分頁開啟"
+
+#: inc/settings.php:94
+msgid "Accent Color"
+msgstr "強調色"
+
+#: inc/settings.php:97
+msgid "Primary accent color used for links, focus rings, and active pills."
+msgstr "連結、焦點外框與選取狀態膠囊使用的主要強調色。"
+
+#: inc/settings.php:100
+msgid "Background Images"
+msgstr "背景圖片"
+
+#: inc/settings.php:103
+msgid "Higher weights make an image more likely to be picked. A weight of 0 keeps it in the list but never picks it. Sync adds new files and keeps existing tags. Local images use smaller WebP copies when possible. In text mode use one line per image in the form URL | light or dark | mobile or desktop | weight. Only the URL is required. Other sites must allow CORS. Leave empty to use the fallback below."
+msgstr "權重越高越容易被抽到；權重 0 會留在清單裡但不會被抽到。同步只會加入新檔案，不會改動已有的標記。本機圖片會盡量使用較小的 WebP 版本。文字模式下每行一張，格式為「網址 | light 或 dark | mobile 或 desktop | 權重」，只有網址是必填。其他網站的圖片必須允許 CORS。留空則使用下方的備用圖片。"
+
+#: inc/settings.php:106
+msgid "Fallback Background Image URL"
+msgstr "備用背景圖片網址"
+
+#: inc/settings.php:109
+msgid "Used when the list above is empty. Leave empty to use the bundled default VRChat sky background."
+msgstr "上方清單為空時使用。留空則使用內建的 VRChat 天空背景。"
+
+#: inc/settings.php:112
+msgid "Background Rotation"
+msgstr "背景輪換"
+
+#: inc/settings.php:116
+msgid "Keep one image per browser session (recommended)"
+msgstr "每個瀏覽工作階段固定一張（建議）"
+
+#: inc/settings.php:117
+msgid "Change every hour"
+msgstr "每小時更換"
+
+#: inc/settings.php:118
+msgid "Change every day"
+msgstr "每天更換"
+
+#: inc/settings.php:119
+msgid "New image on every page (fades in)"
+msgstr "每頁換一張（淡入）"
+
+#: inc/settings.php:121
+msgid "Keeping the same image while browsing avoids any background change when switching pages."
+msgstr "瀏覽時維持同一張圖片，切換頁面時背景就不會變動。"
+
+#: inc/settings.php:124
+msgid "Background Source"
+msgstr "背景來源"
+
+#: inc/settings.php:128
+msgid "Background Images list"
+msgstr "背景圖片清單"
+
+#: inc/settings.php:129
+msgid "Random image link (falls back to the list)"
+msgstr "隨機圖片連結（失敗時改用清單）"
+
+#: inc/settings.php:131
+msgid "A random image link is asked by the server, which records the image it returned so the same image stays while browsing."
+msgstr "隨機圖片連結由伺服器代為請求，並記下回傳的是哪一張圖片，瀏覽時就能維持同一張。"
+
+#: inc/settings.php:134
+msgid "Random Image Link"
+msgstr "隨機圖片連結"
+
+#: inc/settings.php:137
+msgid "A JSON API returning {\"url\": \"...\", \"tone\": \"dark\", \"title\": \"...\", \"link\": \"...\"} (also url/src/image/imgurl, or data/images arrays), a link that redirects to the chosen image, or a plain-text image URL. Links that send image bytes without revealing the image URL cannot be kept across pages."
+msgstr "可用回傳 {\"url\": \"...\", \"tone\": \"dark\", \"title\": \"...\", \"link\": \"...\"} 的 JSON API（也接受 url/src/image/imgurl 或 data/images 陣列）、會重新導向到選中圖片的連結，或回傳純文字圖片網址的連結。直接回傳圖片內容而不透露網址的連結，無法在換頁時維持同一張。"
+
+#: inc/settings.php:140
+msgid "Random Image Link Timeout (ms)"
+msgstr "隨機圖片連結逾時（毫秒）"
+
+#: inc/settings.php:143
+msgid "How long to wait for the link before falling back to the list (1000 to 10000)."
+msgstr "等待連結回應的時間，逾時改用清單（1000 至 10000）。"
+
+#: inc/settings.php:146
+msgid "Hero Title"
+msgstr "首頁主標題"
+
+#: inc/settings.php:149
+msgid "Defaults to the site title. A title matching the profile name is hidden above the quote."
+msgstr "預設為網站標題。如果和個人名稱相同，引言上方就不會重複顯示。"
+
+#: inc/settings.php:152
+msgid "Static Hero Subtitle"
+msgstr "固定副標題文字"
+
+#: inc/settings.php:155
+msgid "Used when Subtitle Source is set to Static Subtitle (or as fallback)."
+msgstr "選用固定副標題時顯示，也可作為備用文字。"
+
+#: inc/settings.php:158
+msgid "Hero Subtitle Source"
+msgstr "首頁副標題來源"
+
+#: inc/settings.php:162
+msgid "Custom Quote Bank (random, built-in)"
+msgstr "自訂語錄庫（隨機，內建）"
+
+#: inc/settings.php:163
+msgid "Hitokoto API (auto-fallback to Quote Bank)"
+msgstr "一言 API（失敗時改用語錄庫）"
+
+#: inc/settings.php:164
+msgid "Latest Moment"
+msgstr "最新動態"
+
+#: inc/settings.php:165
+msgid "Static Subtitle"
+msgstr "固定副標題"
+
+#: inc/settings.php:166
+msgid "Custom JSON API URL (auto-fallback)"
+msgstr "自訂 JSON API 網址（失敗時使用備用內容）"
+
+#: inc/settings.php:168
+msgid "Choose what appears beneath the hero title on the home page."
+msgstr "選擇首頁主標題下方要顯示的內容。"
+
+#: inc/settings.php:171
+msgid "Custom Quote Bank"
+msgstr "自訂語錄庫"
+
+#: inc/settings.php:174
+msgid "One quote per line. Used for Custom Quote Bank mode and automatic offline fallback."
+msgstr "每行一則語錄，供自訂語錄庫模式和離線備用時使用。"
+
+#: inc/settings.php:177
+msgid "Custom Quote API URL"
+msgstr "自訂語錄 API 網址"
+
+#: inc/settings.php:180
+msgid "Optional JSON endpoint returning {\"hitokoto\":\"...\"} or {\"quote\":\"...\"} or {\"text\":\"...\"}."
+msgstr "可選填 JSON 端點，回應格式可為 {\"hitokoto\":\"...\"}、{\"quote\":\"...\"} 或 {\"text\":\"...\"}。"
+
+#: inc/settings.php:183
+msgid "Subtitle Typewriter Effect"
+msgstr "副標題打字效果"
+
+#: inc/settings.php:186
+msgid "Gently type out the hero subtitle on page load (disabled when prefers-reduced-motion is active)."
+msgstr "載入頁面時逐字顯示首頁副標題。啟用減少動態效果的偏好時會停用此效果。"
+
+#: inc/settings.php:189
+msgid "Profile Display Name"
+msgstr "個人檔案顯示名稱"
+
+#: inc/settings.php:192
+msgid "Shown on the sidebar profile card (defaults to site title)."
+msgstr "顯示在側欄個人檔案卡片上，預設使用網站標題。"
+
+#: inc/settings.php:195
+msgid "Profile Avatar URL"
+msgstr "個人頭像網址"
+
+#: inc/settings.php:198
+msgid "Defaults to the admin Gravatar if empty."
+msgstr "留白時使用網站管理員的 Gravatar 頭像。"
+
+#: inc/settings.php:201
+msgid "Profile Bio"
+msgstr "個人簡介"
+
+#: inc/settings.php:204
+msgid "Short bio displayed beneath the profile name."
+msgstr "顯示在個人檔案名稱下方的簡介。"
+
+#: inc/settings.php:208
+msgid "Latest Moments in Sidebar"
+msgstr "在側邊欄顯示最新動態"
+
+#: inc/settings.php:211
+msgid "Show the most recent Moment in a small sidebar card."
+msgstr "在側邊欄用小卡片顯示最新一則動態。"
+
+#: inc/settings.php:214
+msgid "Mix Moments into Main Stream"
+msgstr "把動態混入首頁文章流"
+
+#: inc/settings.php:217
+msgid "Show Moments alongside articles on the home page."
+msgstr "在首頁和文章一起顯示動態。"
+
+#: inc/settings.php:220
+msgid "Comment Length Limit"
+msgstr "留言字數上限"
+
+#: inc/settings.php:223
+msgid "Most characters a comment may have (emoji count as one). 0 removes the limit. Administrators are not limited."
+msgstr "每則留言最多可以輸入的字數（表情符號算 1 個字）。設為 0 表示不限制。管理員不受限制。"
+
+#: inc/settings.php:226
+msgid "Default Color Scheme"
+msgstr "預設色彩模式"
+
+#: inc/settings.php:230
+msgid "Follow System"
+msgstr "依照系統設定"
+
+#: inc/settings.php:234
+msgid "Visitors can override this at any time from the floating toolbar."
+msgstr "訪客隨時可以在浮動工具列切換。"
+
+#: inc/settings.php:237
+msgid "Magnetic Pointer"
+msgstr "磁吸指標"
+
+#: inc/settings.php:241
+msgid "Overlay (keep OS cursor)"
+msgstr "疊加效果（保留系統游標）"
+
+#: inc/settings.php:242
+msgid "True iPadOS (hide OS cursor)"
+msgstr "iPadOS 樣式（隱藏系統游標）"
+
+#: inc/settings.php:243
+msgid "Disabled"
+msgstr "已停用"
+
+#: inc/settings.php:245
+msgid "Desktop mouse only; touch devices and prefers-reduced-motion always use native behavior."
+msgstr "僅適用於桌面滑鼠。觸控裝置或啟用減少動態效果時，會使用原生行為。"
+
+#: inc/settings.php:248
+msgid "Show Reading Time & Word Count"
+msgstr "顯示閱讀時間與字數"
+
+#: inc/settings.php:251
+msgid "Display word count and estimated reading time on posts."
+msgstr "在文章中顯示字數和預估閱讀時間。"
+
+#: inc/settings.php:254
+msgid "First Image as Cover"
+msgstr "以第一張圖片作為封面"
+
+#: inc/settings.php:257
+msgid "Use the first image in a post as its card cover when no featured image is set."
+msgstr "文章未設定精選圖片時，使用內文的第一張圖片作為卡片封面。"
+
+#: inc/settings.php:260
+msgid "Support / Tip Link URL"
+msgstr "贊助連結網址"
+
+#: inc/settings.php:263
+msgid "Optional donation link (e.g. Buy Me a Coffee) in the Share & Support menu."
+msgstr "可在「分享與贊助」選單加入贊助連結，例如 Buy Me a Coffee。"
+
+#: inc/settings.php:266
+msgid "Support QR Code Image URL"
+msgstr "贊助 QR Code 圖片網址"
+
+#: inc/settings.php:269
+msgid "Optional QR image in the Share & Support menu."
+msgstr "可在「分享與贊助」選單加入 QR Code 圖片。"
+
+#: inc/settings.php:272
+msgid "Support Note"
+msgstr "贊助附註"
+
+#: inc/settings.php:275
+msgid "Short message above the donation link or QR code."
+msgstr "顯示在贊助連結或 QR Code 上方的簡短訊息。"
+
+#: inc/settings.php:278
+msgid "Custom Footer HTML"
+msgstr "自訂頁尾 HTML"
+
+#: inc/settings.php:281
+msgid "Optional extra links or notice in the floating footer pill."
+msgstr "可在浮動頁尾膠囊中加入額外連結或公告。"
+
+#: inc/settings.php:284
+msgid "Compact Footer Credit"
+msgstr "精簡頁尾署名"
+
+#: inc/settings.php:287
+msgid "Hide the author name in the footer credit."
+msgstr "在頁尾署名中隱藏作者名稱。"
+
+#: inc/settings.php:294
+msgid "Liquid Glass Settings"
+msgstr "Liquid Glass 設定"
+
+#: inc/settings.php:325
+msgid "Invalid JSON payload."
+msgstr "JSON 資料無效。"
+
+#: inc/settings.php:366
+msgid "Profile links cannot refer back to each other. No settings were saved."
+msgstr "個人連結設定不可循環引用。這次的變更未儲存。"
+
+#: inc/settings.php:374
+msgid "Settings saved."
+msgstr "已儲存設定。"
+
+#: inc/settings.php:379
+#, php-format
+msgid "Imported %d option(s)."
+msgstr "已匯入 %d 個選項。"
+
+#: inc/settings.php:393
+msgid "Background"
+msgstr "背景"
+
+#: inc/settings.php:394
+msgid "Home and profile"
+msgstr "首頁與個人資料"
+
+#: inc/settings.php:395
+msgid "Reading and footer"
+msgstr "閱讀與頁尾"
+
+#: inc/settings.php:397
+msgid "Advanced"
+msgstr "進階"
+
+#: inc/settings.php:413
+msgid "Liquid Glass Theme Settings"
+msgstr "Liquid Glass 佈景主題設定"
+
+#: inc/settings.php:415
+msgid "Theme settings"
+msgstr "主題設定"
+
+#: inc/settings.php:463
+msgid "Save Settings"
+msgstr "儲存設定"
+
+#: inc/settings.php:468
+msgid "Backup & Argon Import"
+msgstr "備份與 Argon 匯入"
+
+#: inc/settings.php:469
+msgid "Export your current Liquid Glass settings or paste either a Liquid Glass JSON or a legacy Argon backup JSON to import."
+msgstr "匯出目前的 Liquid Glass 設定，或貼上 Liquid Glass 或舊版 Argon 的 JSON 備份來匯入。"
+
+#: inc/settings.php:470
+msgid "Export JSON"
+msgstr "匯出 JSON"
+
+#: inc/settings.php:473
+msgid "Import JSON (Liquid Glass or Argon)"
+msgstr "匯入 JSON（Liquid Glass 或 Argon）"
+
+#: inc/settings.php:478
+msgid "Import Backup JSON"
+msgstr "匯入備份 JSON"
+
+#: inc/setup.php:40 sidebar.php:131
+msgid "Sidebar Menu"
+msgstr "側欄選單"
+
+#: inc/setup.php:41
+msgid "Sidebar Author Links"
+msgstr "側欄作者連結"
+
+#: inc/setup.php:42
+msgid "Sidebar Friend Links"
+msgstr "側欄友站連結"
+
+#: inc/setup.php:49
+msgid "Sidebar Widgets"
+msgstr "側欄小工具"
+
+#: inc/setup.php:51
+msgid "Widgets displayed in the sidebar."
+msgstr "顯示在側欄中的小工具。"
+
+#: inc/setup.php:70 inc/shuoshuo.php:19
+msgid "New Moment"
+msgstr "新增動態"
+
+#: inc/setup.php:70
+msgid "Write a post"
+msgstr "撰寫文章"
+
+#: inc/setup.php:342 shuoshuo.php:39
+msgid "Prev"
+msgstr "上一頁"
+
+#: inc/setup.php:343 shuoshuo.php:40 single.php:173
+msgid "Next"
+msgstr "下一頁"
+
+#: inc/setup.php:348 shuoshuo.php:43
+msgid "Pagination"
+msgstr "分頁導覽"
+
+#: inc/shortcodes.php:70
+msgid "Details"
+msgstr "詳細資料"
+
+#: inc/shuoshuo.php:14 inc/shuoshuo.php:16
+msgid "Moment"
+msgstr "動態"
+
+#: inc/shuoshuo.php:17 inc/shuoshuo.php:18
+msgid "Add Moment"
+msgstr "新增動態"
+
+#: inc/shuoshuo.php:20
+msgid "Edit Moment"
+msgstr "編輯動態"
+
+#: inc/shuoshuo.php:21
+msgid "View Moment"
+msgstr "檢視動態"
+
+#: inc/shuoshuo.php:22
+msgid "View Moments"
+msgstr "檢視動態"
+
+#: inc/shuoshuo.php:23 sidebar.php:124
+msgid "All Moments"
+msgstr "所有動態"
+
+#: inc/shuoshuo.php:24
+msgid "Search Moments"
+msgstr "搜尋動態"
+
+#: inc/shuoshuo.php:25
+msgid "No Moments found."
+msgstr "找不到動態。"
+
+#: inc/shuoshuo.php:26
+msgid "No Moments found in Trash."
+msgstr "回收桶裡沒有動態。"
+
+#: inc/shuoshuo.php:27
+msgid "Moments Archive"
+msgstr "動態彙整"
+
+#: inc/shuoshuo.php:28
+msgid "Moment Attributes"
+msgstr "動態屬性"
+
+#: inc/shuoshuo.php:29
+msgid "Insert into Moment"
+msgstr "插入動態"
+
+#: inc/shuoshuo.php:30
+msgid "Uploaded to this Moment"
+msgstr "已上傳到這則動態"
+
+#: inc/shuoshuo.php:31
+msgid "Filter Moments"
+msgstr "篩選動態"
+
+#: inc/shuoshuo.php:32
+msgid "Moments navigation"
+msgstr "動態導覽"
+
+#: inc/shuoshuo.php:33
+msgid "Moments list"
+msgstr "動態列表"
+
+#: inc/shuoshuo.php:34
+msgid "Moment published."
+msgstr "動態已發布。"
+
+#: inc/shuoshuo.php:35
+msgid "Moment published privately."
+msgstr "動態已私密發布。"
+
+#: inc/shuoshuo.php:36
+msgid "Moment reverted to draft."
+msgstr "動態已轉回草稿。"
+
+#: inc/shuoshuo.php:37
+msgid "Moment moved to Trash."
+msgstr "動態已移到回收桶。"
+
+#: inc/shuoshuo.php:38
+msgid "Moment scheduled."
+msgstr "動態已排程。"
+
+#: inc/shuoshuo.php:39
+msgid "Moment updated."
+msgstr "動態已更新。"
+
+#: inc/shuoshuo.php:40
+msgid "Moment Link"
+msgstr "動態連結"
+
+#: inc/shuoshuo.php:41
+msgid "A link to a Moment."
+msgstr "指向一則動態的連結。"
+
+#: inc/shuoshuo.php:73
+msgid "Plain permalinks use query strings, so the Moments archive path may show the home page. Choose Post name or another custom structure to enable the archive URL."
+msgstr "「預設」固定網址使用查詢字串，所以動態彙整的網址可能會顯示首頁。請改選「文章名稱」或其他自訂結構，才能使用彙整網址。"
+
+#: inc/shuoshuo.php:74
+msgid "Settings → Permalinks"
+msgstr "設定 → 固定網址"
+
+#: index.php:29
+msgid "Nothing here yet"
+msgstr "這裡還沒有內容"
+
+#: index.php:30
+msgid "Check back later for new posts."
+msgstr "晚點再來看看新文章吧。"
+
+#: msgboard.php:25
+msgid "The guestbook is closed to new messages."
+msgstr "留言板目前不開放新留言。"
+
+#: page.php:32
+msgid "Pages"
+msgstr "頁面"
+
+#. translators: %s: search query
+#: search.php:21
+#, php-format
+msgid "Results for “%s”"
+msgstr "「%s」的搜尋結果"
+
+#. translators: %d: number of results
+#: search.php:27
+#, php-format
+msgid "%d matching result"
+msgid_plural "%d matching results"
+msgstr[0] "找到 %d 筆相符結果"
+
+#: search.php:49
+msgid "No matches found"
+msgstr "找不到相符結果"
+
+#: search.php:50
+msgid "Try a shorter keyword or a different spelling."
+msgstr "試試更短的關鍵字，或換個寫法。"
+
+#: searchform.php:13
+msgid "Search posts"
+msgstr "搜尋文章"
+
+#: searchform.php:20
+msgid "Search…"
+msgstr "搜尋…"
+
+#: searchform.php:26
+msgid "Submit search"
+msgstr "送出搜尋"
+
+#: shuoshuo.php:53
+msgid "No Moments yet"
+msgstr "還沒有動態"
+
+#: shuoshuo.php:54
+msgid "Check back later for updates."
+msgstr "晚點再來看看最新消息吧。"
+
+#: sidebar.php:23
+msgid "Posts"
+msgstr "文章"
+
+#: sidebar.php:24 sidebar.php:146 sidebar.php:147
+msgid "Categories"
+msgstr "分類"
+
+#: sidebar.php:25
+msgid "Tags"
+msgstr "標籤"
+
+#: sidebar.php:36
+msgid "Sidebar"
+msgstr "側欄"
+
+#: sidebar.php:49
+msgid "Visit personal homepage"
+msgstr "前往個人主頁"
+
+#: sidebar.php:101
+msgid "On this page"
+msgstr "本頁目錄"
+
+#: sidebar.php:116
+msgid "Latest Moments"
+msgstr "最新動態"
+
+#: sidebar.php:162
+msgid "Friends"
+msgstr "友站"
+
+#: sidebar.php:163
+msgid "Links"
+msgstr "連結"
+
+#: single.php:65
+#, php-format
+msgid "Updated %s"
+msgstr "更新於 %s"
+
+#: single.php:80 template-parts/post-card.php:79
+#, php-format
+msgid "%s words"
+msgstr "%s 字"
+
+#: single.php:85 template-parts/post-card.php:74
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "閱讀約 %d 分鐘"
+
+#: single.php:100
+msgid "Older article"
+msgstr "較早的文章"
+
+#. translators: %d: days since last update
+#: single.php:104
+#, php-format
+msgid "Last updated %d days ago. Some details or links may have changed since publication."
+msgstr "上次更新於 %d 天前。部分資訊或連結自發佈後可能已有變動。"
+
+#: single.php:114
+msgid "Post pages"
+msgstr "文章分頁"
+
+#: single.php:144 single.php:145
+msgid "Related articles"
+msgstr "相關文章"
+
+#: single.php:164
+msgid "Adjacent posts"
+msgstr "上一篇與下一篇文章"
+
+#: single.php:167
+msgid "Previous"
+msgstr "上一篇"
+
+#: template-parts/post-card.php:52
+msgid "Latest"
+msgstr "最新文章"
+
+#: template-parts/post-card.php:117
+msgid "Read article"
+msgstr "閱讀文章"
+
+#. translators: %d: like count
+#: template-parts/shuoshuo-card.php:34 template-parts/shuoshuo-card.php:35
+#, php-format
+msgid "Like (%d)"
+msgstr "按讚（%d）"
+
+#: template-parts/shuoshuo-card.php:36
+msgid "Could not record your like. Please try again."
+msgstr "無法記錄你的按讚，請再試一次。"
+
+#: template-parts/shuoshuo-card.php:41
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s 則留言"
+
+#. translators: %d: number of articles
+#: timeline.php:36
+#, php-format
+msgid "%d published article"
+msgid_plural "%d published articles"
+msgstr[0] "已發佈 %d 篇文章"
+
+#: timeline.php:66
+msgid "No articles published yet."
+msgstr "尚未發佈文章。"
+
+#: inc/options.php:16
+msgid "Hey! Who told you about the third click?"
+msgstr "咦？誰告訴你要點三下的？"
+
+#: inc/options.php:17
+msgid "One more spin and I’ll get dizzy @_@"
+msgstr "再轉一圈就要暈啦 @_@"
+
+#: inc/options.php:18
+msgid "You found me! Your turn to hide."
+msgstr "被你找到了！換你躲～"
+
+#: inc/options.php:19
+msgid "That counts as exercise, right?"
+msgstr "這樣也算有運動到吧？"
+
+#: inc/options.php:21
+msgid "You made it! Thanks for reading."
+msgstr "讀完了！謝謝你陪我到這裡～"
+
+#: inc/options.php:22
+msgid "Copied! Off to the clipboard."
+msgstr "複製好囉，快去貼上吧！"
+
+#: inc/options.php:23
+msgid "I looked under the glass too!"
+msgstr "玻璃底下也找過了，沒有耶！"
+
+#: inc/options.php:38
+msgid "Triple-click or press Space for a surprise."
+msgstr "連點三下或按空白鍵，看看有什麼驚喜。"
+
+#: inc/options.php:41
+msgid "Poke the little lost drop"
+msgstr "戳戳迷路的小水滴"
+
+#: inc/settings.php:63 inc/settings.php:396
+msgid "Playful effects"
+msgstr "趣味效果"
+
+#: inc/settings.php:63
+msgid "Enable the effects below. Turning this off keeps your individual choices."
+msgstr "開啟下方的趣味效果。關閉後仍會保留各項設定。"
+
+#: inc/settings.php:64
+msgid "Avatar tilt"
+msgstr "頭像微傾"
+
+#: inc/settings.php:64
+msgid "Tilt the portrait on hover, focus or touch."
+msgstr "滑鼠移到頭像上、用鍵盤聚焦或觸碰時，讓頭像稍微歪一下。"
+
+#: inc/settings.php:65
+msgid "Avatar surprise"
+msgstr "頭像彩蛋"
+
+#: inc/settings.php:65
+msgid "Triple-click or press Space for confetti. A single click waits a third of a second before opening the link. Enter opens it immediately."
+msgstr "連點三下或按空白鍵就會撒出彩紙。單擊頭像會等約三分之一秒再開啟連結，按 Enter 則會直接開啟。"
+
+#: inc/settings.php:66
+msgid "Sleepy avatar"
+msgstr "頭像打盹"
+
+#: inc/settings.php:66
+msgid "Let the portrait doze after 45 seconds of quiet."
+msgstr "安靜 45 秒後，讓頭像打個盹。"
+
+#: inc/settings.php:67
+msgid "Reading buddy"
+msgstr "閱讀夥伴"
+
+#: inc/settings.php:67
+msgid "A little drop follows the progress bar and thanks you at the end."
+msgstr "讓小水滴跟著閱讀進度走，讀完時向你道謝。"
+
+#: inc/settings.php:68
+msgid "Copy bubble"
+msgstr "複製泡泡"
+
+#: inc/settings.php:68
+msgid "Show a bubble after copying code or a link."
+msgstr "複製程式碼或連結成功時，冒出提示泡泡。"
+
+#: inc/settings.php:69
+msgid "Sun and moon"
+msgstr "日月交替"
+
+#: inc/settings.php:69
+msgid "Spin the icon when switching color schemes."
+msgstr "切換配色時，讓太陽和月亮轉個圈。"
+
+#: inc/settings.php:70
+msgid "Lift-off"
+msgstr "水滴升空"
+
+#: inc/settings.php:70
+msgid "Launch a drop when returning to the top."
+msgstr "回到頁首時，讓小水滴跟著飛上去。"
+
+#: inc/settings.php:71
+msgid "Lost drop"
+msgstr "迷路的水滴"
+
+#: inc/settings.php:71
+msgid "Give the zero on the 404 page a little surprise."
+msgstr "在 404 頁面的 0 裡藏個小驚喜。"
+
+#. translators: %s: name of a playful effect.
+#: inc/settings.php:83
+#, php-format
+msgid "%s message"
+msgstr "%s台詞"
+
+#: inc/settings.php:84
+msgid "One short line per surprise, picked at random."
+msgstr "每行一句短句，每次隨機挑一句。"
+
+#: inc/settings.php:72
+msgid "Tab companion"
+msgstr "分頁小夥伴"
+
+#: inc/settings.php:72
+msgid "Use the little drop as the browser icon when no site icon is set."
+msgstr "還沒設定網站圖示時，用小水滴當作瀏覽器分頁圖示。"
+
+msgid "Footer Credit Style"
+msgstr "頁尾署名樣式"
+
+msgid "Full: theme, author and glass library"
+msgstr "完整：主題、作者與玻璃函式庫"
+
+msgid "Compact: theme and library names"
+msgstr "精簡：只顯示主題與函式庫名稱"
+
+msgid "Icons only"
+msgstr "只顯示圖示"
+
+msgid "How the theme and library links look in the footer. The links themselves always stay."
+msgstr "頁尾中主題與函式庫連結的呈現方式。連結本身會一直保留。"
+
+msgid "Liquid Glass theme on GitHub"
+msgstr "GitHub 上的 Liquid Glass 主題"
+
+msgid "liquid-glass library on GitHub"
+msgstr "GitHub 上的 liquid-glass 函式庫"
+
+
+#, php-format
+msgid "%s theme by TW527E"
+msgstr "%s 主題由 TW527E 製作"
+
+#, php-format
+msgid "glass by %s"
+msgstr "玻璃效果來自 %s"
+
+msgid "Font Awesome Icons"
+msgstr "Font Awesome 圖示"
+
+msgid "Load Font Awesome 4.7 so icons like <i class=\"fa fa-home\"></i> in menu titles and Argon blocks show up. On by default for sites that came from Argon."
+msgstr "載入 Font Awesome 4.7，讓選單標題和 Argon 區塊裡的 <i class=\"fa fa-home\"></i> 這類圖示顯示出來。從 Argon 換過來的網站預設開啟。"
+
+msgid "Glass Clarity"
+msgstr "玻璃通透度"
+
+msgid "Clear (library default)"
+msgstr "通透（函式庫預設）"
+
+msgid "Balanced"
+msgstr "適中"
+
+msgid "Frosted (easiest to read)"
+msgstr "霧面（最好閱讀）"
+
+msgid "How much of the background shows through the glass. Pick a denser level if text is hard to read over a busy wallpaper."
+msgstr "玻璃透出多少背景。如果背景圖很花、字不好讀，可以選比較濃的等級。"
+
+msgid "About the author"
+msgstr "關於作者"
+
+msgid "Add new series"
+msgstr "新增系列"
+
+msgid "All series"
+msgstr "所有系列"
+
+msgid "Author Card After Posts"
+msgstr "文章結尾的作者卡片"
+
+msgid "Edit series"
+msgstr "編輯系列"
+
+msgid "Latest stories"
+msgstr "最新文章"
+
+msgid "Link copied"
+msgstr "已複製連結"
+
+msgid "Link to this section"
+msgstr "連結到這一段"
+
+msgid "More stories"
+msgstr "更多文章"
+
+msgid "New series name"
+msgstr "新系列名稱"
+
+#, php-format
+msgid "Next in series (%1$d / %2$d)"
+msgstr "系列下一篇（%1$d / %2$d）"
+
+msgid "Next post"
+msgstr "下一篇"
+
+msgid "No series found."
+msgstr "找不到系列。"
+
+#, php-format
+msgid "Part %2$d of %3$d in “%1$s”"
+msgstr "「%1$s」系列第 %2$d／%3$d 篇"
+
+msgid "Popular tags"
+msgstr "熱門標籤"
+
+msgid "Posts that belong together, read in order."
+msgstr "一組需要依序閱讀的文章。"
+
+msgid "Previous post"
+msgstr "上一篇"
+
+msgid "Recent articles"
+msgstr "最近的文章"
+
+msgid "Search series"
+msgstr "搜尋系列"
+
+msgid "Series"
+msgstr "系列"
+
+msgid "Show a short card with your avatar, name, bio and links at the end of every post. It uses the name, avatar and bio from the Sidebar section."
+msgstr "在每篇文章結尾顯示一張小卡片，包含你的頭像、名稱、簡介和連結。內容沿用「側邊欄」區塊設定的名稱、頭像和簡介。"
+
+msgid "Update series"
+msgstr "更新系列"
+
+msgid "Written by"
+msgstr "作者"
+
+#, php-format
+msgid "%s ago"
+msgstr "%s前"
+
+msgid "Be the first to say something — the first one is always remembered ✨"
+msgstr "來當第一個留言的人吧，第一個總是最讓人記得的 ✨"
+
+msgid "Change"
+msgstr "修改"
+
+#, php-format
+msgid "Commenting as %s"
+msgstr "以 %s 的身分留言"
+
+#, php-format
+msgid "Heart (%d)"
+msgstr "愛心（%d）"
+
+msgid "Just now"
+msgstr "剛剛"
+
+msgid "Just passing by? Say hi 👋"
+msgstr "路過也可以打聲招呼 👋"
+
+msgid "Leave a footprint here 👣"
+msgstr "在這裡留下你的足跡 👣"
+
+msgid "No comments yet"
+msgstr "還沒有留言"
+
+msgid "Questions, thoughts, a kaomoji — all welcome (｡•̀ᴗ-)✧"
+msgstr "問題、想法、一個顏文字，都很歡迎 (｡•̀ᴗ-)✧"
+
+msgid "Say something nice…"
+msgstr "說點什麼吧…"
+
+msgid "The guestbook is waiting for its first message"
+msgstr "留言板正在等第一則留言"
+
+msgid "What did you think? 💭"
+msgstr "你覺得怎麼樣？💭"
+
+msgid "Write a message"
+msgstr "寫下留言"

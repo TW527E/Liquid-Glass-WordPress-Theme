@@ -1,0 +1,16 @@
+node_modules/
+assets/dist/
+.agents/
+.vscode/
+.idea/
+.DS_Store
+*.log
+.env
+.env.*
+.npmrc
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+release/
