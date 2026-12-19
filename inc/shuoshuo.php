@@ -93,14 +93,10 @@ add_action('pre_get_posts', 'liquid_glass_home_shuoshuo');
 function liquid_glass_upvote_shuoshuo(): void {
 	check_ajax_referer('lg_shuoshuo_upvote', 'nonce');
 	$post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
-	if (!$post_id || get_post_type($post_id) !== 'shuoshuo' || get_post_status($post_id) !== 'publish') {
+	if (!liquid_glass_can_read_public_post($post_id) || get_post_type($post_id) !== 'shuoshuo') {
 		wp_send_json_error(array('message' => 'invalid post'), 400);
 	}
-	$count = liquid_glass_increment_meta('post', $post_id, 'upvote');
-	if ($count === null) {
-		wp_send_json_error(array('message' => 'upvote write failed'), 500);
-	}
-	wp_send_json_success(array('count' => (int) $count));
+	liquid_glass_record_vote('post', $post_id, 'upvote');
 }
 add_action('wp_ajax_lg_upvote_shuoshuo', 'liquid_glass_upvote_shuoshuo');
 add_action('wp_ajax_nopriv_lg_upvote_shuoshuo', 'liquid_glass_upvote_shuoshuo');

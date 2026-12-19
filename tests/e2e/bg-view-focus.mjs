@@ -43,6 +43,16 @@ try {
   const after = await viewBtn.getAttribute("aria-pressed");
   if (after !== "false") throw new Error("bg view not closed on Escape");
 
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.locator("[data-drawer-open]");
+  if (await menu.isVisible()) {
+    await menu.click();
+    await page.locator("#lg-nav-drawer [data-bg-view]").click();
+    await page.waitForFunction(() => document.activeElement?.matches(".lg-toolbar [data-bg-view]"));
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.activeElement?.matches("[data-drawer-open]"));
+  }
+
   console.log("bg-view-focus: OK");
 } finally {
   await browser.close();

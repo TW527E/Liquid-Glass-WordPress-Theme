@@ -134,7 +134,7 @@ while (have_posts()) :
 			?>
 		</div>
 
-		<?php if ($after_note !== '') : ?>
+		<?php if ($after_note !== '' && !post_password_required($post_id)) : ?>
 			<aside class="lg-article__after">
 				<?php echo wp_kses_post($after_note); ?>
 			</aside>

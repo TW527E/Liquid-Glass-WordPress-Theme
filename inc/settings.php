@@ -344,7 +344,7 @@ function liquid_glass_handle_settings_post(): void {
 				$changes[$key] = isset($_POST[$opt]) ? 'true' : 'false';
 				continue;
 			}
-			$changes[$key] = isset($_POST[$opt]) ? wp_unslash((string) $_POST[$opt]) : '';
+			$changes[$key] = is_string($_POST[$opt] ?? null) ? wp_unslash($_POST[$opt]) : '';
 		}
 	} elseif ($action === 'import') {
 		$raw_json = isset($_POST['lg_import_json']) ? wp_unslash((string) $_POST['lg_import_json']) : '';
@@ -354,7 +354,7 @@ function liquid_glass_handle_settings_post(): void {
 			return;
 		}
 		foreach ($decoded as $k => $v) {
-			if (!is_string($k) || is_array($v) || is_object($v)) {
+			if (!is_string($k)) {
 				continue;
 			}
 			$suffix = '';
@@ -366,7 +366,11 @@ function liquid_glass_handle_settings_post(): void {
 			if ($suffix === '' || !isset($schema[$suffix])) {
 				continue;
 			}
-			$changes[$suffix] = (string) $v;
+			if ($suffix === 'comment_max_length' && !is_string($v) && !is_int($v)) {
+				$changes[$suffix] = '';
+			} elseif (is_scalar($v) || $v === null) {
+				$changes[$suffix] = (string) $v;
+			}
 		}
 	} else {
 		return;
@@ -375,6 +379,10 @@ function liquid_glass_handle_settings_post(): void {
 	// Validate the entire update before writing, including references to unchanged options.
 	$clean = array();
 	foreach ($changes as $key => $raw) {
+		if ($key === 'comment_max_length' && (!ctype_digit($raw) || (int) $raw > 65525)) {
+			add_settings_error('liquid_glass_settings', 'comment_length', __('Comment length must be an integer from 0 to 65525. No settings were saved.', 'liquid-glass'));
+			return;
+		}
 		$field = $schema[$key];
 		$clean[$key] = match ($field['type']) {
 			'url'      => str_starts_with($key, 'sidebar_profile_') ? esc_url_raw($raw, array('http', 'https')) : esc_url_raw($raw),
@@ -499,15 +507,15 @@ function liquid_glass_render_settings_page(): void {
 		<details class="lg-settings-backup">
 			<summary><?php esc_html_e('Backup & Argon Import', 'liquid-glass'); ?></summary>
 			<p class="description"><?php esc_html_e('Export your current Liquid Glass settings or paste either a Liquid Glass JSON or a legacy Argon backup JSON to import.', 'liquid-glass'); ?></p>
-			<h3><?php esc_html_e('Export JSON', 'liquid-glass'); ?></h3>
-			<textarea readonly rows="5" class="large-text code" onclick="this.select()"><?php echo esc_textarea((string) wp_json_encode($export, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)); ?></textarea>
+			<h3><label for="lg_export_json"><?php esc_html_e('Export JSON', 'liquid-glass'); ?></label></h3>
+			<textarea id="lg_export_json" readonly rows="5" class="large-text code" onclick="this.select()"><?php echo esc_textarea((string) wp_json_encode($export, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)); ?></textarea>
 
-			<h3><?php esc_html_e('Import JSON (Liquid Glass or Argon)', 'liquid-glass'); ?></h3>
+			<h3><label for="lg_import_json"><?php esc_html_e('Import JSON (Liquid Glass or Argon)', 'liquid-glass'); ?></label></h3>
 			<form method="post">
-				<?php wp_nonce_field('liquid_glass_settings_save', 'liquid_glass_settings_nonce'); ?>
+				<input type="hidden" name="liquid_glass_settings_nonce" value="<?php echo esc_attr(wp_create_nonce('liquid_glass_settings_save')); ?>" />
 				<input type="hidden" name="lg_settings_action" value="import" />
-				<textarea name="lg_import_json" rows="5" class="large-text code" placeholder='{"argon_theme_color":"#9c3f14","argon_banner_title":"My Blog"}'></textarea>
-				<?php submit_button(__('Import Backup JSON', 'liquid-glass'), 'secondary'); ?>
+				<textarea id="lg_import_json" name="lg_import_json" rows="5" class="large-text code" placeholder='{"argon_theme_color":"#9c3f14","argon_banner_title":"My Blog"}'></textarea>
+				<?php submit_button(__('Import Backup JSON', 'liquid-glass'), 'secondary', 'lg_import_submit'); ?>
 			</form>
 		</details>
 	</div>

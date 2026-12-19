@@ -131,7 +131,7 @@ ob_start();
 		. '</label>';
 
 	comment_form(array(
-		'class_form'           => 'lg-comment-form',
+		'class_form'           => 'comment-form lg-comment-form',
 		'title_reply'          => $lg_guestbook ? __('Write a message', 'liquid-glass') : __('Leave a reply', 'liquid-glass'),
 		'title_reply_before'   => '<h3 id="reply-title" class="lg-comments__reply-title">',
 		'title_reply_after'    => '</h3>',
@@ -172,9 +172,10 @@ $lg_form_html = (string) ob_get_clean();
 		<ol class="lg-comment-list">
 			<?php
 			wp_list_comments(array(
-				'style'      => 'ol',
-				'short_ping' => true,
-				'callback'   => 'liquid_glass_comment_item',
+				'style'             => 'ol',
+				'short_ping'        => true,
+				'reverse_top_level' => false, // The pinned sort already applies the requested order.
+				'callback'          => 'liquid_glass_comment_item',
 			));
 			?>
 		</ol>

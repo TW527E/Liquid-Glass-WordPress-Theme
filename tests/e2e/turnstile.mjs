@@ -17,17 +17,21 @@ try {
   const { page } = await openPage(browser);
   await page.goto(BASE_URL, { waitUntil: "load" });
   await waitForTheme(page);
-  const href = await page.locator(".lg-post-card a[href]").first().getAttribute("href");
+  const href = await page.locator(".lg-post-card__link").first().getAttribute("href");
 
   const direct = await browser.newPage();
   await direct.goto(href, { waitUntil: "load" });
   const enabled = await direct.locator("#respond .cf-turnstile").count();
+  if (enabled) {
+    assert.equal(await direct.locator(".comment-form .cf-turnstile").count(), 1);
+    assert.ok(await token(direct), "Turnstile did not render on direct load");
+  }
   await direct.close();
   if (!enabled) {
     console.log("turnstile: plugin not active on comments, skipped");
   } else {
     await page.evaluate(() => { window.__sameDocument = true; });
-    await page.locator(`a[href="${href}"]`).first().click();
+    await page.locator(".lg-post-card__link").first().click();
     await page.waitForURL(href);
     assert.ok(await token(page), "Turnstile did not render after a same-document navigation");
     assert.ok(await page.evaluate(() => window.__sameDocument), "The document was reloaded");
@@ -46,6 +50,21 @@ try {
       await page.click("#lg-e2e-jump");
       await page.waitForURL(other);
       assert.ok(await token(page), "Turnstile did not render after a second swap");
+      const reply = page.locator(".comment-reply-link").first();
+      if (await reply.count()) {
+        await page.evaluate(() => {
+          const reset = window.turnstile.reset;
+          window.resets = 0;
+          window.turnstile.reset = function (...args) {
+            window.resets++;
+            return reset.apply(this, args);
+          };
+        });
+        await reply.click();
+        await page.locator("#cancel-comment-reply-link").click();
+        assert.equal(await page.evaluate(() => window.resets), 2, "Expected one reset each for reply and cancel");
+        assert.ok(await token(page), "Turnstile token missing after cancelling a reply");
+      }
     }
     console.log("turnstile: widget renders after direct load and router swaps");
   }

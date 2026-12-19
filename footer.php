@@ -21,8 +21,8 @@ if (!$share_url) {
 	$home_path = (string) wp_parse_url(home_url('/'), PHP_URL_PATH);
 	$relative_path = str_starts_with($path, $home_path) ? substr($path, strlen($home_path)) : '';
 	wp_parse_str((string) wp_parse_url($request, PHP_URL_QUERY), $share_query);
-	$public_args = array('s', 'cat', 'category_name', 'tag', 'tag_id', 'taxonomy', 'term', 'post_type', 'author', 'author_name', 'm', 'year', 'monthnum', 'day', 'w', 'paged', 'page_id', 'pagename');
-	$share_url = add_query_arg(array_intersect_key($share_query, array_flip($public_args)), home_url('/' . ltrim($relative_path, '/')));
+	$public_args = array('s', 'cat', 'category_name', 'tag', 'tag_id', 'taxonomy', 'term', 'lg_series', 'post_type', 'author', 'author_name', 'm', 'year', 'monthnum', 'day', 'w', 'paged', 'page_id', 'pagename');
+	$share_url = add_query_arg(urlencode_deep(array_intersect_key($share_query, array_flip($public_args))), home_url('/' . ltrim($relative_path, '/')));
 }
 $share_title   = is_singular() ? get_the_title() : get_bloginfo('name');
 ?>
