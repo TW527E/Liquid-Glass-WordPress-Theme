@@ -103,9 +103,10 @@ function liquid_glass_default_background_url(): string {
  */
 function liquid_glass_clarity_values(): array {
 	$levels = array(
-		'clear'    => array('0.38', '0.24', '0.4', '0.28'),
-		'standard' => array('0.42', '0.29', '0.46', '0.35'),
-		'legible'  => array('0.46', '0.34', '0.52', '0.42'),
+		// light, light clear, dark, dark clear, reading pane (share of solid glass behind articles)
+		'clear'    => array('0.38', '0.24', '0.4', '0.28', '56%'),
+		'standard' => array('0.42', '0.29', '0.46', '0.35', '66%'),
+		'legible'  => array('0.46', '0.34', '0.52', '0.42', '80%'),
 	);
 	return $levels[lg_opt('glass_clarity', 'clear')] ?? $levels['clear'];
 }
@@ -117,7 +118,7 @@ function liquid_glass_head_inline_script(): void {
 		$accent = '#9c3f14';
 	}
 	$glass = liquid_glass_clarity_values();
-	echo '<style>:root{--lg-accent-light:' . esc_attr($accent) . ';--lg-glass-a:' . $glass[0] . ';--lg-glass-clear-a:' . $glass[1] . ';--lg-glass-a-dark:' . $glass[2] . ';--lg-glass-clear-a-dark:' . $glass[3] . ';}</style>' . "\n";
+	echo '<style>:root{--lg-accent-light:' . esc_attr($accent) . ';--lg-glass-a:' . $glass[0] . ';--lg-glass-clear-a:' . $glass[1] . ';--lg-glass-a-dark:' . $glass[2] . ';--lg-glass-clear-a-dark:' . $glass[3] . ';--lg-read-mix:' . $glass[4] . ';}</style>' . "\n";
 	?>
 	<script>
 	(function () {

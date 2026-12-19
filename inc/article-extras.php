@@ -77,6 +77,13 @@ function liquid_glass_series_box(array $series, int $post_id): void {
 	<nav id="lg-series" class="lg-card lg-glass lg-series" aria-label="<?php esc_attr_e('Series', 'liquid-glass'); ?>" data-lg-refract>
 		<p class="lg-series__eyebrow"><?php esc_html_e('Series', 'liquid-glass'); ?></p>
 		<h2 class="lg-series__title"><a href="<?php echo esc_url(get_term_link($series['term'])); ?>"><?php echo esc_html($series['term']->name); ?></a></h2>
+		<div class="lg-series__progress" style="--p: <?php echo esc_attr((string) round($series['index'] / $count, 4)); ?>;" aria-hidden="true"></div>
+		<p class="lg-series__count">
+			<?php
+			/* translators: 1: part number, 2: number of parts */
+			echo esc_html(sprintf(__('Part %1$d of %2$d', 'liquid-glass'), $series['index'], $count));
+			?>
+		</p>
 		<ol class="lg-series__list">
 			<?php foreach ($series['posts'] as $p) :
 				$current = (int) $p->ID === $post_id;
