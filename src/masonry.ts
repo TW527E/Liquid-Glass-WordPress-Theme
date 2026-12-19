@@ -50,6 +50,8 @@ function watchUnknownRatios(grid: HTMLElement, signal: AbortSignal): void {
 function setup(grid: HTMLElement, signal: AbortSignal, onSettle?: () => void): void {
   let frame = 0;
   let settle = 0;
+  /** Positions and sizes from the last layout: the glass only needs telling when they change. */
+  let laidOut = "";
 
   const layout = () => {
     frame = 0;
@@ -57,6 +59,7 @@ function setup(grid: HTMLElement, signal: AbortSignal, onSettle?: () => void): v
     const cols = columnsFor(grid, items.length);
     if (cols <= 1) {
       if (grid.classList.contains("is-laid")) reset(grid, items);
+      laidOut = "";
       return;
     }
 
@@ -95,6 +98,9 @@ function setup(grid: HTMLElement, signal: AbortSignal, onSettle?: () => void): v
     }
     grid.style.setProperty("--lg-masonry-h", `${Math.max(0, bottom)}px`);
 
+    const signature = `${colW}|${items.map((el) => `${el.style.getPropertyValue("--lg-x")},${el.style.getPropertyValue("--lg-y")},${el.style.getPropertyValue("--lg-cover-h")}`).join(";")}`;
+    if (signature === laidOut) return;
+    laidOut = signature;
     if (onSettle) {
       clearTimeout(settle);
       settle = window.setTimeout(onSettle, 160);

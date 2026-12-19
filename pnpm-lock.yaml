@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@tw527e/liquid-glass':
-        specifier: ^0.3.4
-        version: 0.3.4
+        specifier: ^0.3.5
+        version: 0.3.5
     devDependencies:
       typescript:
         specifier: ^6.0.3
@@ -286,8 +286,8 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@tw527e/liquid-glass@0.3.4':
-    resolution: {integrity: sha512-Ivy5QCdRpDKOaq2Gm/yZAFoqfdGqpQfuaJiobqiI4x/IULVZWa/kN5GZ0HM2H9mlvr6xneTK362jY9eCZXGe5w==}
+  '@tw527e/liquid-glass@0.3.5':
+    resolution: {integrity: sha512-B/fICldadSAxUQLtmrAriDaGgUfqpqfo7zYRa21rkOLCAkFpRGzCWDAddZNQ6+xUeHAlvVCkkjbtuQWuo2kDLg==}
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -520,7 +520,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@tw527e/liquid-glass@0.3.4': {}
+  '@tw527e/liquid-glass@0.3.5': {}
 
   detect-libc@2.1.2: {}
 
