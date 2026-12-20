@@ -119,6 +119,8 @@ docker compose --profile cli run --rm wpcli theme activate liquid-glass
 
 Liquid Glass started as a fork of [Argon](https://github.com/solstice23/argon-theme) by solstice23 (GPL-3.0) and has since been rebuilt; the Argon option migration, shortcodes and the `shuoshuo` post type keep it compatible with Argon sites.
 
+The photos in `screenshot.png` are public domain (CC0) from Wikimedia Commons: [Saddle Mountain](https://commons.wikimedia.org/wiki/File:Saddle_Mountain_(Unsplash).jpg), [Alone in the unspoilt wilderness](https://commons.wikimedia.org/wiki/File:Alone_in_the_unspoilt_wilderness_(Unsplash).jpg), [Train window of the West Somerset Railway](https://commons.wikimedia.org/wiki/File:Train_window_of_the_West_Somerset_Railway_2025-07-27.jpg) and [Coffee Cup on Modern Table](https://commons.wikimedia.org/wiki/File:Coffee_Cup_on_Modern_Table.jpg). The blog, author and posts shown are made up for the preview.
+
 ## License
 
 GNU General Public License v3.0 (see [LICENSE](./LICENSE)).
