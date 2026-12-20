@@ -2395,18 +2395,18 @@ body.admin-bar .lg-reading__rail .lg-toc {
   inset: -44px -96px -40px -72px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.4) 58%, transparent);
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.6) 70%, transparent);
   filter: blur(10px);
   pointer-events: none;
 }
 
 :root[data-theme="dark"] .lg-footer__sign::before {
-  background: radial-gradient(closest-side, rgb(18 18 26 / 0.62), rgb(18 18 26 / 0.32) 58%, transparent);
+  background: radial-gradient(closest-side, rgb(18 18 26 / 0.68), rgb(18 18 26 / 0.5) 70%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .lg-footer__sign::before {
-    background: radial-gradient(closest-side, rgb(18 18 26 / 0.62), rgb(18 18 26 / 0.32) 58%, transparent);
+    background: radial-gradient(closest-side, rgb(18 18 26 / 0.68), rgb(18 18 26 / 0.5) 70%, transparent);
   }
 }
 
@@ -2538,9 +2538,30 @@ body.admin-bar .lg-reading__rail .lg-toc {
   text-decoration: none;
 }
 
+/* On a phone the signature fills the width, so a round wash would fade out right under the
+   text. Lay an even veil across the whole footer instead, easing in from the top edge. */
 @media (max-width: 600px) {
+  .lg-footer {
+    --lg-foot-veil: rgb(255 255 255 / 0.78);
+    position: relative;
+    isolation: isolate;
+  }
+
+  :root[data-theme="dark"] .lg-footer {
+    --lg-foot-veil: rgb(18 18 26 / 0.74);
+  }
+
+  .lg-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, transparent, var(--lg-foot-veil) 32px);
+    pointer-events: none;
+  }
+
   .lg-footer__sign::before {
-    inset: -36px -40px;
+    display: none;
   }
 
   .lg-footer__credit--full {
@@ -2554,6 +2575,12 @@ body.admin-bar .lg-reading__rail .lg-toc {
 
   .lg-footer-actions {
     margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 600px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lg-footer {
+    --lg-foot-veil: rgb(18 18 26 / 0.74);
   }
 }
 
