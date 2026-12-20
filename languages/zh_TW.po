@@ -1287,8 +1287,8 @@ msgid "Reading buddy"
 msgstr "閱讀夥伴"
 
 #: inc/settings.php:67
-msgid "A little drop follows the progress bar and thanks you at the end."
-msgstr "讓小水滴跟著閱讀進度走，讀完時向你道謝。"
+msgid "A little drop rides the reading progress bar at the top of posts and thanks you at the end."
+msgstr "讓小水滴跟著文章頂端的閱讀進度條走，讀完時向你道謝。"
 
 #: inc/settings.php:68
 msgid "Copy bubble"
@@ -1920,3 +1920,47 @@ msgstr "https://github.com/TW527E"
 #: style.css:6
 msgid "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
 msgstr "採用 @tw527e/liquid-glass 的現代化 WordPress 液態玻璃佈景主題。"
+
+#: inc/settings.php
+msgid "Shown when the reader reaches the end. Leave empty for no message."
+msgstr "讀者讀到最後時顯示。留空就不顯示訊息。"
+
+#: inc/settings.php
+msgid "Reading buddy image"
+msgstr "閱讀夥伴圖片"
+
+#: inc/settings.php
+msgid "Replaces the glass drop with your own picture. Animated GIFs, PNG, WebP and SVG all work. Leave empty for the drop."
+msgstr "用你自己的圖片取代玻璃水滴，GIF 動圖、PNG、WebP、SVG 都可以。留空就用水滴。"
+
+#: inc/settings.php
+msgid "Reading buddy size"
+msgstr "閱讀夥伴大小"
+
+#: inc/settings.php
+msgid "Small (22 px, the default)"
+msgstr "小（22 px，預設）"
+
+#: inc/settings.php
+msgid "Medium (32 px)"
+msgstr "中（32 px）"
+
+#: inc/settings.php
+msgid "Large (44 px)"
+msgstr "大（44 px）"
+
+#: inc/settings.php
+msgid "Height of the drop or picture. Wide pictures keep their shape."
+msgstr "水滴或圖片的高度。寬的圖片會保持原本的比例。"
+
+#: inc/settings.php
+msgid "Choose image"
+msgstr "選擇圖片"
+
+#: inc/settings.php
+msgid "Choose an image"
+msgstr "選擇一張圖片"
+
+#: inc/settings.php
+msgid "Use this image"
+msgstr "使用這張圖片"

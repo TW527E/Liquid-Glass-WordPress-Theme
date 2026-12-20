@@ -335,3 +335,19 @@
 	border: 1px dashed #c3c4c7;
 	border-radius: 6px;
 }
+
+/* "Choose image" next to image URL fields (media-field.js) */
+.lg-media-pick {
+	margin-left: 6px !important;
+	vertical-align: middle;
+}
+
+.lg-media-preview img {
+	display: block;
+	max-width: 120px;
+	max-height: 64px;
+	margin-top: 8px;
+	border-radius: 6px;
+	object-fit: contain;
+	background: repeating-conic-gradient(#0000000d 0 25%, #0000 0 50%) 0 0 / 12px 12px;
+}

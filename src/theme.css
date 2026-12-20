@@ -682,11 +682,11 @@ body.admin-bar .lg-sidebar {
 }
 
 /* A scrim under the words keeps the title readable on a bright photo; above it, a soft glass
-   sheen follows the same light as every other card (the library moves --mx / --my with the
-   pointer). */
+   sheen from the top left. It stays put: following the pointer repainted the whole cover on
+   every mouse move, and the card's moving rim already catches the light. */
 .lg-post-card--featured {
-  --lg-sheen-x: var(--mx, 30%);
-  --lg-sheen-y: var(--my, 20%);
+  --lg-sheen-x: 30%;
+  --lg-sheen-y: 20%;
 }
 
 .lg-post-card--featured.has-cover > .lg-post-card__cover-link::after {
@@ -4322,8 +4322,22 @@ html.lg-save-data .lg-refract__img {
 }
 
 .lg-reader {
+  position: absolute;
   left: 2px;
   top: 1px;
+}
+
+.lg-drop.lg-reader {
+  width: var(--lg-reader-size, 22px);
+}
+
+/* The site's own reading buddy (Playful effects): any picture, animated GIFs included */
+.lg-reader--image {
+  width: auto;
+  max-width: calc(var(--lg-reader-size, 22px) * 4);
+  height: var(--lg-reader-size, 22px);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px #0003);
 }
 
 .lg-liftoff {

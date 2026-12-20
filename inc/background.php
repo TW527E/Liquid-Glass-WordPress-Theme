@@ -318,6 +318,11 @@ function liquid_glass_background_admin_assets(string $hook): void {
 	$dir  = get_template_directory() . '/assets/admin/';
 	wp_enqueue_style('liquid-glass-bg-manager', $base . 'bg-manager.css', array(), (string) filemtime($dir . 'bg-manager.css'));
 	wp_enqueue_script('liquid-glass-bg-manager', $base . 'bg-manager.js', array('media-editor'), (string) filemtime($dir . 'bg-manager.js'), true);
+	wp_enqueue_script('liquid-glass-media-field', $base . 'media-field.js', array('media-editor'), (string) filemtime($dir . 'media-field.js'), true);
+	wp_localize_script('liquid-glass-media-field', 'LG_MEDIA_FIELD', array(
+		'title'  => __('Choose an image', 'liquid-glass'),
+		'button' => __('Use this image', 'liquid-glass'),
+	));
 	$uploads = wp_get_upload_dir();
 	wp_localize_script('liquid-glass-bg-manager', 'LG_BG_ADMIN', array(
 		'ajaxUrl'    => admin_url('admin-ajax.php'),

@@ -1278,7 +1278,7 @@ msgid "Reading buddy"
 msgstr ""
 
 #: inc/settings.php:67
-msgid "A little drop follows the progress bar and thanks you at the end."
+msgid "A little drop rides the reading progress bar at the top of posts and thanks you at the end."
 msgstr ""
 
 #: inc/settings.php:68
@@ -1911,4 +1911,48 @@ msgstr ""
 #. Description of the theme
 #: style.css:6
 msgid "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
+msgstr ""
+
+#: inc/settings.php
+msgid "Shown when the reader reaches the end. Leave empty for no message."
+msgstr ""
+
+#: inc/settings.php
+msgid "Reading buddy image"
+msgstr ""
+
+#: inc/settings.php
+msgid "Replaces the glass drop with your own picture. Animated GIFs, PNG, WebP and SVG all work. Leave empty for the drop."
+msgstr ""
+
+#: inc/settings.php
+msgid "Reading buddy size"
+msgstr ""
+
+#: inc/settings.php
+msgid "Small (22 px, the default)"
+msgstr ""
+
+#: inc/settings.php
+msgid "Medium (32 px)"
+msgstr ""
+
+#: inc/settings.php
+msgid "Large (44 px)"
+msgstr ""
+
+#: inc/settings.php
+msgid "Height of the drop or picture. Wide pictures keep their shape."
+msgstr ""
+
+#: inc/settings.php
+msgid "Choose image"
+msgstr ""
+
+#: inc/settings.php
+msgid "Choose an image"
+msgstr ""
+
+#: inc/settings.php
+msgid "Use this image"
 msgstr ""

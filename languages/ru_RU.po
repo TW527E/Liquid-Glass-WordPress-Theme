@@ -1295,8 +1295,8 @@ msgid "Reading buddy"
 msgstr "Спутник для чтения"
 
 #: inc/settings.php:67
-msgid "A little drop follows the progress bar and thanks you at the end."
-msgstr "Капелька движется по индикатору чтения и благодарит вас в конце."
+msgid "A little drop rides the reading progress bar at the top of posts and thanks you at the end."
+msgstr "Капелька едет по индикатору чтения вверху записи и благодарит вас в конце."
 
 #: inc/settings.php:68
 msgid "Copy bubble"
@@ -1930,3 +1930,47 @@ msgstr "https://github.com/TW527E"
 #: style.css:6
 msgid "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
 msgstr "Современная тема WordPress на основе @tw527e/liquid-glass."
+
+#: inc/settings.php
+msgid "Shown when the reader reaches the end. Leave empty for no message."
+msgstr "Появляется, когда читатель дошёл до конца. Оставьте пустым, чтобы не показывать."
+
+#: inc/settings.php
+msgid "Reading buddy image"
+msgstr "Картинка спутника для чтения"
+
+#: inc/settings.php
+msgid "Replaces the glass drop with your own picture. Animated GIFs, PNG, WebP and SVG all work. Leave empty for the drop."
+msgstr "Заменяет стеклянную капельку вашей картинкой. Подойдут анимированные GIF, PNG, WebP и SVG. Оставьте пустым, чтобы была капелька."
+
+#: inc/settings.php
+msgid "Reading buddy size"
+msgstr "Размер спутника для чтения"
+
+#: inc/settings.php
+msgid "Small (22 px, the default)"
+msgstr "Маленький (22 px, по умолчанию)"
+
+#: inc/settings.php
+msgid "Medium (32 px)"
+msgstr "Средний (32 px)"
+
+#: inc/settings.php
+msgid "Large (44 px)"
+msgstr "Большой (44 px)"
+
+#: inc/settings.php
+msgid "Height of the drop or picture. Wide pictures keep their shape."
+msgstr "Высота капельки или картинки. Широкие картинки сохраняют пропорции."
+
+#: inc/settings.php
+msgid "Choose image"
+msgstr "Выбрать картинку"
+
+#: inc/settings.php
+msgid "Choose an image"
+msgstr "Выберите картинку"
+
+#: inc/settings.php
+msgid "Use this image"
+msgstr "Использовать эту картинку"

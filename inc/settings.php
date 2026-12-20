@@ -64,7 +64,7 @@ function liquid_glass_fun_fields(): array {
 		'tilt'    => array(__('Avatar tilt', 'liquid-glass'), __('Tilt the portrait on hover, focus or touch.', 'liquid-glass')),
 		'avatar'  => array(__('Avatar surprise', 'liquid-glass'), __('Triple-click or press Space for confetti. A single click waits a third of a second before opening the link. Enter opens it immediately.', 'liquid-glass')),
 		'nap'     => array(__('Sleepy avatar', 'liquid-glass'), __('Let the portrait doze after 45 seconds of quiet.', 'liquid-glass')),
-		'reading' => array(__('Reading buddy', 'liquid-glass'), __('A little drop follows the progress bar and thanks you at the end.', 'liquid-glass')),
+		'reading' => array(__('Reading buddy', 'liquid-glass'), __('A little drop rides the reading progress bar at the top of posts and thanks you at the end.', 'liquid-glass')),
 		'copy'    => array(__('Copy bubble', 'liquid-glass'), __('Show a bubble after copying code or a link.', 'liquid-glass')),
 		'theme'   => array(__('Sun and moon', 'liquid-glass'), __('Spin the icon when switching color schemes.', 'liquid-glass')),
 		'launch'  => array(__('Lift-off', 'liquid-glass'), __('Launch a drop when returning to the top.', 'liquid-glass')),
@@ -81,7 +81,31 @@ function liquid_glass_fun_fields(): array {
 				'default' => $lines[$key],
 				/* translators: %s: name of a playful effect. */
 				'label'   => sprintf(__('%s message', 'liquid-glass'), $label),
-				'help'    => $key === 'avatar' ? __('One short line per surprise, picked at random.', 'liquid-glass') : '',
+				'help'    => match ($key) {
+					'avatar'  => __('One short line per surprise, picked at random.', 'liquid-glass'),
+					'reading' => __('Shown when the reader reaches the end. Leave empty for no message.', 'liquid-glass'),
+					default   => '',
+				},
+			);
+		}
+		if ($key === 'reading') {
+			$fields['fun_reading_image'] = array(
+				'type'    => 'url',
+				'media'   => true,
+				'default' => '',
+				'label'   => __('Reading buddy image', 'liquid-glass'),
+				'help'    => __('Replaces the glass drop with your own picture. Animated GIFs, PNG, WebP and SVG all work. Leave empty for the drop.', 'liquid-glass'),
+			);
+			$fields['fun_reading_size'] = array(
+				'type'    => 'select',
+				'default' => '22',
+				'label'   => __('Reading buddy size', 'liquid-glass'),
+				'options' => array(
+					'22' => __('Small (22 px, the default)', 'liquid-glass'),
+					'32' => __('Medium (32 px)', 'liquid-glass'),
+					'44' => __('Large (44 px)', 'liquid-glass'),
+				),
+				'help'    => __('Height of the drop or picture. Wide pictures keep their shape.', 'liquid-glass'),
 			);
 		}
 	}
@@ -434,7 +458,10 @@ function liquid_glass_render_settings_page(): void {
 	);
 	$groups = array();
 	foreach ($schema as $key => $field) {
-		$export['liquid_glass_' . $key] = lg_opt($key, $field['default']);
+		// A cleared reading message stays empty (no message) instead of showing the default again
+		$export['liquid_glass_' . $key] = $key === 'fun_reading_text' && get_option('liquid_glass_fun_reading_text', null) === ''
+			? ''
+			: lg_opt($key, $field['default']);
 		$section = match (true) {
 			str_starts_with($key, 'bg_'), in_array($key, array('theme_color', 'glass_clarity', 'darkmode_autoswitch', 'page_background_url'), true) => 'background',
 			str_starts_with($key, 'banner_'), str_starts_with($key, 'subtitle_'), str_starts_with($key, 'sidebar_') => 'home',
@@ -488,6 +515,10 @@ function liquid_glass_render_settings_page(): void {
 									<?php elseif ($field['type'] === 'url') : ?>
 										<?php // type="url" would make the browser reject site paths such as /wp-content/uploads/… and block the whole form. ?>
 										<input type="text" inputmode="url" spellcheck="false" autocomplete="off" id="<?php echo esc_attr($opt); ?>" name="<?php echo esc_attr($opt); ?>" value="<?php echo esc_attr($val); ?>" class="regular-text code" />
+										<?php if (!empty($field['media'])) : ?>
+											<button type="button" class="button lg-media-pick" data-target="<?php echo esc_attr($opt); ?>"><?php esc_html_e('Choose image', 'liquid-glass'); ?></button>
+											<span class="lg-media-preview" data-for="<?php echo esc_attr($opt); ?>"><?php if ($val !== '') : ?><img src="<?php echo esc_url($val); ?>" alt="" /><?php endif; ?></span>
+										<?php endif; ?>
 										<p class="description"><?php echo esc_html($field['help']); ?></p>
 									<?php else : ?>
 										<input type="<?php echo esc_attr($field['type']); ?>" id="<?php echo esc_attr($opt); ?>" name="<?php echo esc_attr($opt); ?>" value="<?php echo esc_attr($val); ?>" class="regular-text" />

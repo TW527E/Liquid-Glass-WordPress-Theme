@@ -34,6 +34,7 @@ node tests/e2e/nav-switch.mjs
 node tests/e2e/cover-crop.mjs
 node tests/e2e/turnstile.mjs
 node tests/e2e/argon-blocks.mjs
+node tests/e2e/reading-buddy.mjs
 node tests/e2e/fun.mjs
 node tests/e2e/share.mjs
 node tests/e2e/no-flicker-nav.mjs
@@ -52,6 +53,7 @@ node tests/e2e/no-console-errors.mjs
 - **nav-switch** — Clicks a nav link and checks the same-document swap: no reload, one view transition, the wallpaper kept, nav highlight, focus, hidden text, ready glass, the avatar tilt rebound, one counted view, back/forward with scroll restore, and that wp-login.php is left to the browser.
 - **turnstile** — With Simple CAPTCHA with Cloudflare Turnstile active on comments, the widget renders after a direct load and after same-document swaps between posts. Skips when the plugin is not active.
 - **argon-blocks** — Argon blocks in old posts (alert, admonition, collapse, GitHub card, timeline, progress bar, todo list, tab panel) take the colour picked in the editor as a tint, collapse blocks and tabs work by click and keyboard without moving the page, and GitHub cards render as the theme card. Creates its own post from `fixtures/argon-blocks.html` and deletes it.
+- **reading-buddy** — the reading buddy on the progress bar: the glass drop by default, a custom picture (an animated GIF) at the chosen size, a broken picture falling back to the drop, an empty message keeping the buddy without the bubble, and nothing when switched off. Creates its own long post and restores the options it changes.
 - **cover-crop** — Every post card cover fills its frame (centered crop, like the article page) at desktop and phone widths.
 - **fun** — Exercises avatar tilt and snapping, triple-click and Space, link navigation, idle and wake, reading, copying, theme switching, lift-off, the real 404 and the fallback icon. Covers default, reduced motion, master off and touch. WP-CLI renders the long article and disabled fixtures with request-local filters. Run it headed with `LG_HEADED=1 xvfb-run -a node tests/e2e/fun.mjs`.
 - **share** — Tests both share buttons, placement, keyboard and light dismissal, clipboard and system share stubs, the visible cursor through blur, focus, dialog and idle, and a request-local mobile support fixture. Use the iPadOS cursor setting and the library cursor fix from v0.3.1. For headed Chromium run `LG_HEADED=1 xvfb-run -a node tests/e2e/share.mjs`. For Firefox also set `LG_FIREFOX` to the absolute path to Playwright Core's `index.mjs` and `MOZ_ENABLE_WAYLAND=0 GDK_BACKEND=x11` under Xvfb.
