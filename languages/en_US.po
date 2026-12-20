@@ -1291,8 +1291,8 @@ msgid "Reading buddy"
 msgstr "Reading buddy"
 
 #: inc/settings.php:67
-msgid "A little drop follows the progress bar and thanks you at the end."
-msgstr "A little drop follows the progress bar and thanks you at the end."
+msgid "A little drop rides the reading progress bar at the top of posts and thanks you at the end."
+msgstr "A little drop rides the reading progress bar at the top of posts and thanks you at the end."
 
 #: inc/settings.php:68
 msgid "Copy bubble"
@@ -1925,3 +1925,47 @@ msgstr "https://github.com/TW527E"
 #: style.css:6
 msgid "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
 msgstr "Modern Liquid Glass WordPress theme powered by @tw527e/liquid-glass."
+
+#: inc/settings.php
+msgid "Shown when the reader reaches the end. Leave empty for no message."
+msgstr "Shown when the reader reaches the end. Leave empty for no message."
+
+#: inc/settings.php
+msgid "Reading buddy image"
+msgstr "Reading buddy image"
+
+#: inc/settings.php
+msgid "Replaces the glass drop with your own picture. Animated GIFs, PNG, WebP and SVG all work. Leave empty for the drop."
+msgstr "Replaces the glass drop with your own picture. Animated GIFs, PNG, WebP and SVG all work. Leave empty for the drop."
+
+#: inc/settings.php
+msgid "Reading buddy size"
+msgstr "Reading buddy size"
+
+#: inc/settings.php
+msgid "Small (22 px, the default)"
+msgstr "Small (22 px, the default)"
+
+#: inc/settings.php
+msgid "Medium (32 px)"
+msgstr "Medium (32 px)"
+
+#: inc/settings.php
+msgid "Large (44 px)"
+msgstr "Large (44 px)"
+
+#: inc/settings.php
+msgid "Height of the drop or picture. Wide pictures keep their shape."
+msgstr "Height of the drop or picture. Wide pictures keep their shape."
+
+#: inc/settings.php
+msgid "Choose image"
+msgstr "Choose image"
+
+#: inc/settings.php
+msgid "Choose an image"
+msgstr "Choose an image"
+
+#: inc/settings.php
+msgid "Use this image"
+msgstr "Use this image"

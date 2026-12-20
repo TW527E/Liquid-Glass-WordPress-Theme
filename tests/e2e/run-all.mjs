@@ -8,6 +8,7 @@ const scripts = [
   "profile-links.mjs",
   "nav-switch.mjs",
   "fun.mjs",
+  "reading-buddy.mjs",
   "share.mjs",
   "no-flicker-nav.mjs",
   "hero-contrast.mjs",

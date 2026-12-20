@@ -676,16 +676,55 @@ export function initHeadingAnchors(signal: AbortSignal, i18n: FeatureI18n & { an
 
 /* ---------- Reading progress line ---------- */
 
-export function initReadingProgress(signal: AbortSignal, message?: string): void {
+export interface ReadingBuddy {
+  reading?: string;
+  readingImage?: string;
+  readingSize?: number;
+}
+
+/** The buddy on the progress bar: the glass drop, or the site's own picture (a GIF too). */
+function makeBuddy(opts: ReadingBuddy, onSize: () => void): HTMLElement {
+  const drop = (): HTMLElement => {
+    const el = document.createElement("span");
+    el.className = "lg-drop lg-reader";
+    return el;
+  };
+  let buddy: HTMLElement = drop();
+  if (opts.readingImage) {
+    const img = document.createElement("img");
+    img.className = "lg-reader lg-reader--image";
+    img.alt = "";
+    img.decoding = "async";
+    img.addEventListener("load", onSize, { once: true });
+    // A broken picture falls back to the drop rather than leaving an empty icon on the bar
+    img.addEventListener("error", () => {
+      const fallback = drop();
+      fallback.style.cssText = img.style.cssText;
+      img.replaceWith(fallback);
+      onSize();
+    }, { once: true });
+    img.src = opts.readingImage;
+    buddy = img;
+  }
+  if (opts.readingSize) buddy.style.setProperty("--lg-reader-size", `${opts.readingSize}px`);
+  return buddy;
+}
+
+export function initReadingProgress(signal: AbortSignal, opts?: ReadingBuddy): void {
   const bar = document.querySelector<HTMLElement>("[data-reading-progress]");
   if (!bar) return;
   const target = document.querySelector<HTMLElement>(".lg-article") ?? document.documentElement;
   const track = bar.parentElement!;
-  const buddy = message && target !== document.documentElement ? document.createElement("span") : null;
-  if (buddy) {
-    buddy.className = "lg-drop lg-reader";
-    track.append(buddy);
-    signal.addEventListener("abort", () => buddy.remove(), { once: true });
+  let message = opts?.reading || undefined;
+  let width = 0;
+  const measure = (): void => {
+    width = track.querySelector<HTMLElement>(".lg-reader")?.offsetWidth ?? 0;
+    schedule();
+  };
+  const hasBuddy = opts?.reading !== undefined && target !== document.documentElement;
+  if (hasBuddy) {
+    track.append(makeBuddy(opts!, measure));
+    signal.addEventListener("abort", () => track.querySelector(".lg-reader")?.remove(), { once: true });
   }
   let previous = 1;
 
@@ -693,8 +732,10 @@ export function initReadingProgress(signal: AbortSignal, message?: string): void
     const rect = target.getBoundingClientRect();
     const total = rect.height - window.innerHeight;
     const p = total <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / total));
+    const buddy = hasBuddy ? track.querySelector<HTMLElement>(".lg-reader") : null;
     if (buddy) {
-      buddy.style.transform = `translateX(${(track.clientWidth - 26) * p}px)`;
+      if (!width) width = buddy.offsetWidth;
+      buddy.style.transform = `translateX(${Math.max(0, track.clientWidth - width - 4) * p}px)`;
       if (message && previous < 1 && p === 1 && total > 0 && window.scrollY > 0) {
         bubble(track, message);
         message = undefined;
@@ -714,7 +755,7 @@ export function initReadingProgress(signal: AbortSignal, message?: string): void
     });
   };
   on(window, "scroll", schedule, signal, { passive: true });
-  on(window, "resize", schedule, signal, { passive: true });
+  on(window, "resize", measure, signal, { passive: true });
   update();
 }
 

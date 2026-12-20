@@ -359,7 +359,7 @@ function initPage(): void {
   initToc(signal, i18n);
   initHeadingAnchors(signal, i18n);
   initCardLinks(signal);
-  initReadingProgress(signal, cfg.fun?.reading);
+  initReadingProgress(signal, cfg.fun);
   initFoldable(signal, i18n);
   initEmoji(signal);
   initCommentCounter(signal);

@@ -5,7 +5,12 @@ export interface FunConfig {
   avatar?: string;
   avatarHint?: string;
   nap: boolean;
+  /** Present when the reading buddy is on; its end message, empty for none. */
   reading?: string;
+  /** The buddy's picture instead of the glass drop (GIFs welcome). */
+  readingImage?: string;
+  /** The buddy's height in px. */
+  readingSize?: number;
   copy?: string;
   theme: boolean;
   launch: boolean;

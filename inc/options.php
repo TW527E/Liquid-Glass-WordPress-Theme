@@ -54,6 +54,19 @@ function liquid_glass_fun_config(): array {
 			$config[$key] = lg_opt('fun_' . $key . '_text', $default);
 		}
 	}
+	if (isset($config['reading'])) {
+		// The buddy stays without its message: a saved empty message means none, not the default.
+		$saved = get_option('liquid_glass_fun_reading_text', null);
+		if ($saved === '') {
+			$config['reading'] = '';
+		}
+		$image = lg_opt('fun_reading_image');
+		if ($image !== '') {
+			$config['readingImage'] = esc_url_raw($image);
+		}
+		$size = lg_opt('fun_reading_size', '22');
+		$config['readingSize'] = in_array($size, array('22', '32', '44'), true) ? (int) $size : 22;
+	}
 	if (isset($config['avatar'])) {
 		$config['avatarHint'] = __('Triple-click or press Space for a surprise.', 'liquid-glass');
 	}
