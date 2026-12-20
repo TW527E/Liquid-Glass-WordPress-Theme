@@ -441,13 +441,18 @@ interface VoteOptions {
 
 /**
  * The server counts one vote per browser. Make the browser's id here, before the first vote:
- * a cookie is shared by every tab at once, so two tabs voting together still send the same id.
+ * a cookie is shared by every tab, and the Web Locks API lets only one tab at a time check and
+ * create it, so two fresh tabs voting together still send the same id.
  */
-function ensureVoterId(): void {
-  if (/(?:^|;\s*)lg_voter=[a-f0-9]{32}(?:;|$)/.test(document.cookie)) return;
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
-  const secure = location.protocol === "https:" ? "; secure" : "";
-  document.cookie = `lg_voter=${id}; path=/; max-age=31536000; samesite=lax${secure}`;
+async function ensureVoterId(): Promise<void> {
+  const create = () => {
+    if (/(?:^|;\s*)lg_voter=[a-f0-9]{32}(?:;|$)/.test(document.cookie)) return;
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+    const secure = location.protocol === "https:" ? "; secure" : "";
+    document.cookie = `lg_voter=${id}; path=/; max-age=31536000; samesite=lax${secure}`;
+  };
+  if (navigator.locks) await navigator.locks.request("lg-voter", create);
+  else create();
 }
 
 function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void {
@@ -473,7 +478,7 @@ function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void 
         window.setTimeout(() => btn.classList.remove("is-popping"), 700);
         popGlassBubbles(btn);
         try {
-          ensureVoterId();
+          await ensureVoterId();
           const res = await fetch(cfg.ajaxUrl, {
             method: "POST",
             credentials: "same-origin",
