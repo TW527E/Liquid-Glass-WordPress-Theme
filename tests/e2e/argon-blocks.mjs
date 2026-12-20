@@ -79,9 +79,22 @@ try {
     y: scrollY,
   }));
   assert.deepEqual(tabs.shown, ["tp1-1"]);
+  // Arrow keys move focus and the shown pane along the tablist (wrapping), Home goes first.
+  await page.keyboard.press("ArrowRight");
+  const afterArrow = await page.evaluate(() => ({ focus: document.activeElement?.id, shown: document.querySelector(".argon-tabpanel .tab-pane.active")?.id }));
+  assert.deepEqual(afterArrow, { focus: "tp1-0-tab", shown: "tp1-0" });
+  await page.keyboard.press("End");
+  assert.equal(await page.evaluate(() => document.querySelector(".argon-tabpanel .tab-pane.active")?.id), "tp1-1");
   assert.deepEqual(tabs.selected, ["false", "true"]);
   assert.equal(page.url(), before.url, "a tab should not change the URL");
   assert.ok(Math.abs(tabs.y - before.y) < 2, "a tab should not scroll the page");
+
+  // A block saved without the editor's wp-block-argon-* class still gets it (and its styles).
+  const unclassed = await page.evaluate(() => {
+    const c = [...document.querySelectorAll(".collapse-block")].find((b) => b.textContent.includes("展開的折疊區塊"));
+    return { cls: c.classList.contains("wp-block-argon-collapse"), radius: getComputedStyle(c).borderTopLeftRadius };
+  });
+  assert.deepEqual(unclassed, { cls: true, radius: "16px" });
 
   const github = await page.evaluate(() => ({
     card: document.querySelector(".lg-prose .lg-sc-github")?.getAttribute("href"),

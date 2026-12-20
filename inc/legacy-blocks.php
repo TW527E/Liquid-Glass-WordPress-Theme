@@ -97,6 +97,8 @@ add_filter('render_block', function (string $html, array $block): string {
 	if (!$p->next_tag()) {
 		return $html;
 	}
+	// The editor adds this class when it saves; theme.css and main.ts key on it, so make sure.
+	$p->add_class('wp-block-' . str_replace('/', '-', $name));
 
 	if (in_array($name, array('argon/alert', 'argon/admonition', 'argon/collapse'), true)) {
 		$style = (string) $p->get_attribute('style');
@@ -148,5 +150,5 @@ add_filter('render_block', function (string $html, array $block): string {
 		return $p->get_updated_html();
 	}
 
-	return $html;
+	return $p->get_updated_html();
 }, 10, 2);

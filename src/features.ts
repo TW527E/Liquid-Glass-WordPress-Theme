@@ -1015,6 +1015,17 @@ export function initLegacyBlocks(signal: AbortSignal): void {
     "keydown",
     (e) => {
       const ke = e as KeyboardEvent;
+      // Arrow keys move between tabs, as in any tablist.
+      const tab = (e.target as Element | null)?.closest?.<HTMLAnchorElement>(".argon-tabpanel .nav-link");
+      if (tab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(ke.key)) {
+        const tabs = [...(tab.closest(".argon-tabpanel")?.querySelectorAll<HTMLAnchorElement>(".nav-link") ?? [])];
+        const i = tabs.indexOf(tab);
+        const next = ke.key === "Home" ? 0 : ke.key === "End" ? tabs.length - 1 : (i + (ke.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        e.preventDefault();
+        tabs[next]?.focus();
+        if (tabs[next]) showTab(tabs[next]);
+        return;
+      }
       if (ke.key !== "Enter" && ke.key !== " ") return;
       const button = e.target as HTMLElement | null;
       if (!button?.matches?.(".wp-block-argon-collapse :is(.collapse-block-title, .collapse-icon)[role='button']")) return;
