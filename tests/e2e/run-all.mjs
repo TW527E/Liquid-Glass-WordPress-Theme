@@ -18,6 +18,7 @@ const scripts = [
   "broken-image.mjs",
   "cover-crop.mjs",
   "turnstile.mjs",
+  "argon-blocks.mjs",
   "bg-view-focus.mjs",
   "no-console-errors.mjs",
 ];

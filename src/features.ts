@@ -959,3 +959,79 @@ export function initSubtitle(signal: AbortSignal, cfg: SubtitleConfig | undefine
     })
     .finally(() => el.classList.remove("is-loading"));
 }
+
+/* ---------- Argon's collapse and tab blocks in old posts ---------- */
+
+/** Argon's own script opened its collapse blocks and switched its tabs; old posts still need it. */
+export function initLegacyBlocks(signal: AbortSignal): void {
+  const toggle = (from: HTMLElement) => {
+    const block = from.closest<HTMLElement>(".wp-block-argon-collapse");
+    if (!block) return;
+    const open = block.classList.toggle("collapsed") === false;
+    // The title is the button, or the chevron when the title holds a link (legacy-blocks.php).
+    block.querySelector(".collapse-block-title [aria-expanded], .collapse-block-title[aria-expanded]")
+      ?.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  const showTab = (link: HTMLAnchorElement) => {
+    const panel = link.closest<HTMLElement>(".argon-tabpanel");
+    const id = (link.getAttribute("href") ?? "").replace(/^#/, "");
+    if (!panel || !id) return;
+    panel.querySelectorAll<HTMLAnchorElement>(".nav-link").forEach((other) => {
+      const on = other === link;
+      other.classList.toggle("active", on);
+      other.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panel.querySelectorAll<HTMLElement>(".tab-pane").forEach((pane) => {
+      const on = pane.id === id;
+      pane.classList.toggle("active", on);
+      pane.classList.toggle("show", on);
+    });
+  };
+
+  on(
+    document,
+    "click",
+    (e) => {
+      const target = e.target as Element | null;
+      const title = target?.closest?.<HTMLElement>(".wp-block-argon-collapse .collapse-block-title");
+      // Links inside a title still work.
+      if (title && !target?.closest("a")) {
+        toggle(title);
+        return;
+      }
+      const link = target?.closest?.<HTMLAnchorElement>(".argon-tabpanel .nav-link");
+      if (link) {
+        // The href only names the pane: it must not scroll the page or reach the router.
+        e.preventDefault();
+        showTab(link);
+      }
+    },
+    signal,
+    // Ahead of the router and the heading-anchor handlers, which would act on the hash link.
+    { capture: true },
+  );
+  on(
+    document,
+    "keydown",
+    (e) => {
+      const ke = e as KeyboardEvent;
+      // Arrow keys move between tabs, as in any tablist.
+      const tab = (e.target as Element | null)?.closest?.<HTMLAnchorElement>(".argon-tabpanel .nav-link");
+      if (tab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(ke.key)) {
+        const tabs = [...(tab.closest(".argon-tabpanel")?.querySelectorAll<HTMLAnchorElement>(".nav-link") ?? [])];
+        const i = tabs.indexOf(tab);
+        const next = ke.key === "Home" ? 0 : ke.key === "End" ? tabs.length - 1 : (i + (ke.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        e.preventDefault();
+        tabs[next]?.focus();
+        if (tabs[next]) showTab(tabs[next]);
+        return;
+      }
+      if (ke.key !== "Enter" && ke.key !== " ") return;
+      const button = e.target as HTMLElement | null;
+      if (!button?.matches?.(".wp-block-argon-collapse :is(.collapse-block-title, .collapse-icon)[role='button']")) return;
+      e.preventDefault();
+      toggle(button);
+    },
+    signal,
+  );
+}
