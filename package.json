@@ -1,6 +1,6 @@
 {
   "name": "liquid-glass-wordpress-theme",
-  "version": "2.0.10",
+  "version": "2.0.11",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.16.1",
@@ -10,7 +10,7 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@tw527e/liquid-glass": "^0.3.5"
+    "@tw527e/liquid-glass": "^0.3.6"
   },
   "devDependencies": {
     "typescript": "^6.0.3",

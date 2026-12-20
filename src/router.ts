@@ -29,6 +29,8 @@ interface NavState {
 
 let hooks: RouterHooks | null = null;
 let inflight: AbortController | null = null;
+/** The inflight navigation has already swapped the page; only a new navigation may stop it. */
+let committed = false;
 let homePath = "/";
 /** The document URL (without hash) whose page is currently in the DOM. */
 let rendered = "";
@@ -213,6 +215,7 @@ async function navigate(url: URL, mode: "push" | "pop", scrollY: number | null =
   cancelNavigation();
   const controller = new AbortController();
   inflight = controller;
+  committed = false;
   document.documentElement.classList.add("lg-navigating");
 
   let next: Document;
@@ -255,6 +258,7 @@ async function navigate(url: URL, mode: "push" | "pop", scrollY: number | null =
       history.replaceState(history.state, "", finalUrl.href);
     }
     rendered = pageKey(finalUrl);
+    committed = true;
     const oldPage = document.querySelector<HTMLElement>(PAGE);
     const newPage = document.importNode(next.querySelector<HTMLElement>(PAGE)!, true);
     if (oldPage) {
@@ -350,7 +354,7 @@ export function initRouter(h: RouterHooks): void {
     const url = new URL(link.href, location.href);
     if (!routable(url)) return;
     if (pageKey(url) === rendered && (samePageHash(url) || url.href === location.href)) {
-      if (inflight) cancelNavigation();
+      if (inflight && !committed) cancelNavigation();
       if (samePageHash(url)) return;
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" });
@@ -380,7 +384,7 @@ export function initRouter(h: RouterHooks): void {
     const url = new URL(location.href);
     // A fragment entry within the page that is already shown: the browser scrolls by itself.
     if (pageKey(url) === rendered) {
-      if (inflight) cancelNavigation();
+      if (inflight && !committed) cancelNavigation();
       return;
     }
     void navigate(url, "pop", state?.lgRouter ? state.scrollY : null);

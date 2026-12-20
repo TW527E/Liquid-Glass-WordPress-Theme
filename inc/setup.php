@@ -295,12 +295,39 @@ function liquid_glass_client_ip(): string {
 	return $remote;
 }
 
-/** Serialize each visitor's checks so concurrent requests cannot count the same vote twice. */
+/**
+ * The anonymous voter's browser: a random HttpOnly cookie, so readers who share an address and
+ * browser (an office or campus network) still count separately.
+ */
+function liquid_glass_voter_token(): string {
+	$token = isset($_COOKIE['lg_voter']) ? (string) $_COOKIE['lg_voter'] : '';
+	if (preg_match('/^[a-f0-9]{32}$/D', $token)) {
+		return $token;
+	}
+	$token = bin2hex(random_bytes(16));
+	setcookie('lg_voter', $token, array(
+		'expires'  => time() + YEAR_IN_SECONDS,
+		'path'     => COOKIEPATH ?: '/',
+		'domain'   => COOKIE_DOMAIN ?: '',
+		'secure'   => is_ssl(),
+		'httponly' => true,
+		'samesite' => 'Lax',
+	));
+	return $token;
+}
+
+/**
+ * Count a heart or upvote once per visitor per day. Requests from one address are serialized, so
+ * concurrent taps cannot count twice; an address may send 20 votes a minute and, because clearing
+ * the cookie makes a new voter, add at most 5 to any one comment or moment a day.
+ */
 function liquid_glass_record_vote(string $type, int $id, string $key): void {
 	global $wpdb;
-	$address = is_user_logged_in() ? 'user:' . get_current_user_id() : liquid_glass_client_ip();
-	$visitor = is_user_logged_in() ? $address : $address . ':' . ($_SERVER['HTTP_USER_AGENT'] ?? '');
+	$user    = is_user_logged_in();
+	$address = $user ? 'user:' . get_current_user_id() : liquid_glass_client_ip();
+	$visitor = $user ? $address : 'voter:' . liquid_glass_voter_token();
 	$voted   = 'lg_vote_' . wp_hash($visitor . ':' . $type . ':' . $id);
+	$per_ip  = 'lg_vote_ip_' . wp_hash($address . ':' . $type . ':' . $id);
 	$rate    = 'lg_votes_' . wp_hash($wpdb->prefix . ':' . $address);
 	if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)', $rate)) !== 1) {
 		wp_send_json_error(null, 429);
@@ -309,7 +336,8 @@ function liquid_glass_record_vote(string $type, int $id, string $key): void {
 		$recent = (int) get_transient($rate);
 		$count  = null;
 		if ($recent < 20 && set_transient($rate, $recent + 1, MINUTE_IN_SECONDS)) {
-			if (get_transient($voted)) {
+			$from_ip = $user ? 0 : (int) get_transient($per_ip);
+			if (get_transient($voted) || $from_ip >= 5) {
 				// The privacy check may have cached the count before a concurrent vote finished.
 				wp_cache_delete($id, $type . '_meta');
 				$count = (int) get_metadata($type, $id, $key, true);
@@ -317,6 +345,8 @@ function liquid_glass_record_vote(string $type, int $id, string $key): void {
 				$count = liquid_glass_increment_meta($type, $id, $key);
 				if ($count === null) {
 					delete_transient($voted);
+				} elseif (!$user) {
+					set_transient($per_ip, $from_ip + 1, DAY_IN_SECONDS);
 				}
 			}
 		}

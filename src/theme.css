@@ -2684,6 +2684,7 @@ body.admin-bar .lg-reading-progress {
 @media (pointer: coarse) {
   html:not(.lg-fx-motion) .lg-bg__img,
   html:not(.lg-fx-motion) .lg-frost__fade,
+  html:not(.lg-fx-motion) .lg-cg__crop,
   html:not(.lg-fx-motion) .lg-refract__img {
     animation: none !important;
   }
@@ -2691,6 +2692,7 @@ body.admin-bar .lg-reading-progress {
 
 html.lg-save-data .lg-bg__img,
 html.lg-save-data .lg-frost__fade,
+html.lg-save-data .lg-cg__crop,
 html.lg-save-data .lg-refract__img {
   animation: none !important;
 }
@@ -4193,6 +4195,7 @@ html.lg-save-data .lg-refract__img {
 
   .lg-bg__img,
   .lg-frost__fade,
+  .lg-cg__crop,
   .lg-refract__img {
     animation: none !important;
     transition: none !important;
