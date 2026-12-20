@@ -439,6 +439,17 @@ interface VoteOptions {
   storageKey: string;
 }
 
+/**
+ * The server counts one vote per browser. Make the browser's id here, before the first vote:
+ * a cookie is shared by every tab at once, so two tabs voting together still send the same id.
+ */
+function ensureVoterId(): void {
+  if (/(?:^|;\s*)lg_voter=[a-f0-9]{32}(?:;|$)/.test(document.cookie)) return;
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const secure = location.protocol === "https:" ? "; secure" : "";
+  document.cookie = `lg_voter=${id}; path=/; max-age=31536000; samesite=lax${secure}`;
+}
+
 function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void {
   const voted = readVoted(o.storageKey);
   const label = (btn: HTMLButtonElement, count: number): void => {
@@ -462,6 +473,7 @@ function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void 
         window.setTimeout(() => btn.classList.remove("is-popping"), 700);
         popGlassBubbles(btn);
         try {
+          ensureVoterId();
           const res = await fetch(cfg.ajaxUrl, {
             method: "POST",
             credentials: "same-origin",

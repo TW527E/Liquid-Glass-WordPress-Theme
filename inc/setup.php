@@ -296,8 +296,10 @@ function liquid_glass_client_ip(): string {
 }
 
 /**
- * The anonymous voter's browser: a random HttpOnly cookie, so readers who share an address and
- * browser (an office or campus network) still count separately.
+ * The anonymous voter's browser, so readers who share an address and browser (an office or
+ * campus network) still count separately. The theme script sets this cookie before the first
+ * vote, so tabs voting at the same moment share it; a client without it (a script) gets a new
+ * one each time and is held to the per-address allowance in liquid_glass_record_vote().
  */
 function liquid_glass_voter_token(): string {
 	$token = isset($_COOKIE['lg_voter']) ? (string) $_COOKIE['lg_voter'] : '';
@@ -307,10 +309,9 @@ function liquid_glass_voter_token(): string {
 	$token = bin2hex(random_bytes(16));
 	setcookie('lg_voter', $token, array(
 		'expires'  => time() + YEAR_IN_SECONDS,
-		'path'     => COOKIEPATH ?: '/',
-		'domain'   => COOKIE_DOMAIN ?: '',
+		'path'     => '/',
 		'secure'   => is_ssl(),
-		'httponly' => true,
+		'httponly' => false,
 		'samesite' => 'Lax',
 	));
 	return $token;
