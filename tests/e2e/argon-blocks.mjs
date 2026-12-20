@@ -28,7 +28,7 @@ try {
       bg: getComputedStyle(e).backgroundColor,
     })),
   );
-  assert.deepEqual(tones.map((t) => t.style), ["--sc-tone:#f75676", "--sc-tone:#4fd69c", "--sc-tone:#7889e8", "--sc-tone:#fc7c5f", null]);
+  assert.deepEqual(tones.map((t) => t.style), ["--sc-tone:#f75676", "--sc-tone:#4fd69c", "--sc-tone:#7889e8", "--sc-tone:#fc7c5f", null, null]);
   // The alert used to be painted solid #7889e8 (rgb 120 137 232) with white text.
   assert.notEqual(tones[2].bg, "rgb(120, 137, 232)", "the alert should be tinted, not solid");
 
@@ -47,6 +47,27 @@ try {
   await page.focus(".wp-block-argon-collapse .collapse-block-title");
   await page.keyboard.press("Enter");
   assert.deepEqual(await collapse(), { collapsed: true, shown: false, expanded: "false" });
+
+  // A title holding a link: the chevron is the button (named by the title), the link stays a link.
+  const linked = () =>
+    page.evaluate(() => {
+      const c = [...document.querySelectorAll(".wp-block-argon-collapse")].find((b) => b.querySelector(".collapse-block-title a"));
+      const icon = c.querySelector(".collapse-icon");
+      const title = c.querySelector(".collapse-block-title");
+      return {
+        titleRole: title.getAttribute("role"),
+        iconRole: icon.getAttribute("role"),
+        name: document.getElementById(icon.getAttribute("aria-labelledby") ?? "")?.textContent,
+        expanded: icon.getAttribute("aria-expanded"),
+        shown: getComputedStyle(c.querySelector(".collapse-block-body")).display !== "none",
+      };
+    });
+  assert.deepEqual(await linked(), { titleRole: null, iconRole: "button", name: "標題裡有連結", expanded: "false", shown: false });
+  await page.focus(".collapse-block-title:has(a) .collapse-icon");
+  await page.keyboard.press(" ");
+  assert.deepEqual(await linked(), { titleRole: null, iconRole: "button", name: "標題裡有連結", expanded: "true", shown: true });
+  await page.click(".collapse-block-title:has(a) .collapse-block-title-inner", { position: { x: 4, y: 8 } });
+  assert.equal((await linked()).expanded, "false", "clicking the title text still toggles");
 
   const second = await page.$(".argon-tabpanel .nav-link:not(.active)");
   await second.scrollIntoViewIfNeeded();

@@ -964,11 +964,13 @@ export function initSubtitle(signal: AbortSignal, cfg: SubtitleConfig | undefine
 
 /** Argon's own script opened its collapse blocks and switched its tabs; old posts still need it. */
 export function initLegacyBlocks(signal: AbortSignal): void {
-  const toggle = (title: HTMLElement) => {
-    const block = title.closest<HTMLElement>(".wp-block-argon-collapse");
+  const toggle = (from: HTMLElement) => {
+    const block = from.closest<HTMLElement>(".wp-block-argon-collapse");
     if (!block) return;
     const open = block.classList.toggle("collapsed") === false;
-    title.setAttribute("aria-expanded", open ? "true" : "false");
+    // The title is the button, or the chevron when the title holds a link (legacy-blocks.php).
+    block.querySelector(".collapse-block-title [aria-expanded], .collapse-block-title[aria-expanded]")
+      ?.setAttribute("aria-expanded", open ? "true" : "false");
   };
   const showTab = (link: HTMLAnchorElement) => {
     const panel = link.closest<HTMLElement>(".argon-tabpanel");
@@ -1014,10 +1016,10 @@ export function initLegacyBlocks(signal: AbortSignal): void {
     (e) => {
       const ke = e as KeyboardEvent;
       if (ke.key !== "Enter" && ke.key !== " ") return;
-      const title = (e.target as Element | null)?.closest?.<HTMLElement>(".wp-block-argon-collapse .collapse-block-title");
-      if (!title || e.target !== title) return;
+      const button = e.target as HTMLElement | null;
+      if (!button?.matches?.(".wp-block-argon-collapse :is(.collapse-block-title, .collapse-icon)[role='button']")) return;
       e.preventDefault();
-      toggle(title);
+      toggle(button);
     },
     signal,
   );

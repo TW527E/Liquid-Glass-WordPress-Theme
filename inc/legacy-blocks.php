@@ -107,15 +107,27 @@ add_filter('render_block', function (string $html, array $block): string {
 			$p->remove_attribute('style');
 		}
 		$collapsed = $name === 'argon/collapse' && $p->has_class('collapsed');
+		// A link inside a role="button" title would be hidden from screen readers. Then the
+		// chevron alone is the button, named by the title text; clicking the title still works.
+		$title_link = $name === 'argon/collapse'
+			&& preg_match('/class="collapse-block-title-inner"[^>]*>(.*?)<i class="collapse-icon/s', $html, $m)
+			&& preg_match('/<a[\s>]/i', $m[1]);
+		$label_id = $title_link ? wp_unique_id('lg-collapse-') : '';
 		while ($p->next_tag()) {
 			if ($p->has_class('admonition-title') || $p->has_class('collapse-block-title')) {
 				// The title's own tint came from the same colour; theme.css draws it.
 				$p->remove_attribute('style');
 			}
-			if ($p->has_class('collapse-block-title')) {
+			if ($p->has_class($title_link ? 'collapse-icon' : 'collapse-block-title')) {
 				$p->set_attribute('role', 'button');
 				$p->set_attribute('tabindex', '0');
 				$p->set_attribute('aria-expanded', $collapsed ? 'false' : 'true');
+				if ($label_id !== '') {
+					$p->set_attribute('aria-labelledby', $label_id);
+				}
+			}
+			if ($label_id !== '' && $p->has_class('collapse-block-title-inner')) {
+				$p->set_attribute('id', $label_id);
 			}
 			if ($p->has_class('collapse-block-body')) {
 				// Shown and hidden by the block's "collapsed" class instead (main.ts toggles it).

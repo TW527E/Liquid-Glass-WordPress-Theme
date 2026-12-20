@@ -2435,7 +2435,8 @@ body.admin-bar .lg-reading__rail .lg-toc {
   background: var(--inner-hover);
 }
 
-.wp-block-argon-collapse .collapse-block-title:focus-visible {
+.wp-block-argon-collapse .collapse-block-title:focus-visible,
+.wp-block-argon-collapse .collapse-icon:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
