@@ -442,17 +442,36 @@ interface VoteOptions {
 /**
  * The server counts one vote per browser. Make the browser's id here, before the first vote:
  * a cookie is shared by every tab, and the Web Locks API lets only one tab at a time check and
- * create it, so two fresh tabs voting together still send the same id.
+ * create it, so two fresh tabs voting together still send the same id. Without Web Locks, tabs
+ * that start together each post a candidate to localStorage, wait, and all take the last one.
  */
 async function ensureVoterId(): Promise<void> {
-  const create = () => {
-    if (/(?:^|;\s*)lg_voter=[a-f0-9]{32}(?:;|$)/.test(document.cookie)) return;
-    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const has = () => /(?:^|;\s*)lg_voter=[a-f0-9]{32}(?:;|$)/.test(document.cookie);
+  const set = (id: string) => {
     const secure = location.protocol === "https:" ? "; secure" : "";
     document.cookie = `lg_voter=${id}; path=/; max-age=31536000; samesite=lax${secure}`;
   };
-  if (navigator.locks) await navigator.locks.request("lg-voter", create);
-  else create();
+  const make = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  if (navigator.locks) {
+    await navigator.locks.request("lg-voter", () => { if (!has()) set(make()); });
+    return;
+  }
+  if (has()) return;
+  const mine = make();
+  try {
+    localStorage.setItem("lg-voter-claim", mine);
+  } catch {
+    return set(mine);
+  }
+  await new Promise((resolve) => setTimeout(resolve, 60));
+  if (has()) return;
+  let winner = mine;
+  try {
+    winner = localStorage.getItem("lg-voter-claim") ?? mine;
+  } catch {
+    // Storage went away: keep our own id.
+  }
+  set(/^[a-f0-9]{32}$/.test(winner) ? winner : mine);
 }
 
 function bindVotes(signal: AbortSignal, cfg: ThemeConfig, o: VoteOptions): void {
