@@ -7,6 +7,7 @@ import { initRouter } from "./router";
 import { initFun, launchDrop, type FunConfig } from "./fun";
 import {
   initCodeCopy,
+  initLegacyBlocks,
   initDialogs,
   initEmoji,
   initCommentCounter,
@@ -354,6 +355,7 @@ function initPage(): void {
   initLightbox(signal, i18n);
   initMasonry(signal, () => glass.refresh());
   initCodeCopy(signal, i18n);
+  initLegacyBlocks(signal);
   initToc(signal, i18n);
   initHeadingAnchors(signal, i18n);
   initCardLinks(signal);
